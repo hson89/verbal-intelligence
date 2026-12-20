@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VERBA — The Architecture of Verbal Intelligence</title>
-  <meta name="description" content="An interactive executive curriculum teaching verbal intelligence, clear articulation, and cognitive rhetoric—grounded in the research of Pinker, Levelt, Newton, Oppenheimer, Minto, and Didion." />
+  <meta name="description" content="An interactive field guide teaching verbal intelligence, clear articulation, and cognitive rhetoric—grounded in the research of Pinker, Levelt, Newton, Oppenheimer, Minto, and Didion." />
   <meta property="og:title" content="VERBA — The Architecture of Verbal Intelligence" />
   <meta property="og:description" content="Your thoughts were never the problem. The route out was—and routes can be built." />
   <meta property="og:type" content="website" />
@@ -15,34 +15,31 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Reading Progress Hairline -->
-  <div class="progress-track" aria-hidden="true">
-    <div class="progress-bar" id="reading-progress"></div>
-  </div>
-
   <!-- Sticky Glassmorphic Header -->
   <header class="site-header" id="site-header">
     <div class="container nav-inner">
       <a href="#hero" class="brand" aria-label="VERBA Home">
         <span class="brand-mark">VERBA</span>
-        <span class="brand-sub">Institute of Verbal Intelligence</span>
+        <span class="brand-sub">Interactive Field Guide</span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="nav-links">
           <li><a href="#science">The Science</a></li>
           <li><a href="#curse">Curse of Knowledge</a></li>
-          <li><a href="#traps">3 Traps</a></li>
-          <li><a href="#frameworks">5 Frameworks</a></li>
-          <li><a href="#diagnostic">Check Pattern</a></li>
+          <li><a href="#traps">Traps</a></li>
+          <li><a href="#frameworks">Frameworks</a></li>
           <li><a href="#research">Research</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="#hero-hook" class="btn btn-primary btn-sm nav-cta-desktop" id="nav-cta">My Path</a>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <button type="button" class="btn btn-primary btn-sm nav-path-pill" id="nav-path-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="path-drawer">
+          <span>My Path</span>
+          <span class="nav-path-badge tabular" id="nav-path-badge">0/5</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="17" x2="21" y2="17"></line>
@@ -52,20 +49,39 @@
     </div>
   </header>
 
+  <!-- Slim Reading Progress Bar pinned directly beneath header -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="reading-progress"></div>
+  </div>
+
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+  <div class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
     <ul>
-      <li><a href="#science">01 · The Science</a></li>
-      <li><a href="#curse">02 · Curse of Knowledge</a></li>
-      <li><a href="#traps">03 · The Three Traps</a></li>
-      <li><a href="#frameworks">04 · Five Frameworks</a></li>
-      <li><a href="#diagnostic">05 · Deepen Your Diagnosis</a></li>
-      <li><a href="#research">06 · Primary Research</a></li>
+      <li><a href="#science">The Science</a></li>
+      <li><a href="#curse">Curse of Knowledge</a></li>
+      <li><a href="#traps">Traps</a></li>
+      <li><a href="#frameworks">Frameworks</a></li>
+      <li><a href="#research">Research</a></li>
     </ul>
-    <a href="#hero-hook" class="btn btn-primary" style="width:100%;">Start With Your Struggles</a>
+    <button type="button" class="btn btn-primary" id="mobile-path-btn" style="width:100%;" aria-haspopup="dialog" aria-expanded="false" aria-controls="path-drawer">
+      My Path (<span id="mobile-path-badge">0/5</span>)
+    </button>
   </div>
 
   <main>
+    <!-- Quiet Sticky Left Chapter Rail (Desktop >= 1360px) -->
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Chapter progress">
+      <div class="chapter-rail-status tabular" id="chapter-rail-status">01 / 06</div>
+      <ol class="chapter-rail-list">
+        <li><a href="#science" data-rail-target="science" class="active"><span class="rail-dot" aria-hidden="true"></span><span class="rail-num">01</span><span class="rail-label">Science</span></a></li>
+        <li><a href="#curse" data-rail-target="curse"><span class="rail-dot" aria-hidden="true"></span><span class="rail-num">02</span><span class="rail-label">Curse</span></a></li>
+        <li><a href="#traps" data-rail-target="traps"><span class="rail-dot" aria-hidden="true"></span><span class="rail-num">03</span><span class="rail-label">Traps</span></a></li>
+        <li><a href="#frameworks" data-rail-target="frameworks"><span class="rail-dot" aria-hidden="true"></span><span class="rail-num">04</span><span class="rail-label">Craft</span></a></li>
+        <li><a href="#diagnostic" data-rail-target="diagnostic"><span class="rail-dot" aria-hidden="true"></span><span class="rail-num">05</span><span class="rail-label">Check</span></a></li>
+        <li><a href="#research" data-rail-target="research"><span class="rail-dot" aria-hidden="true"></span><span class="rail-num">06</span><span class="rail-label">Sources</span></a></li>
+      </ol>
+    </nav>
+
     <!-- ======================== HERO ======================== -->
     <section class="hero" id="hero">
       <div class="container">
@@ -76,9 +92,8 @@
             <p class="lead">
               Smart thinkers freeze, ramble, or settle for &ldquo;you had to be there&rdquo; for predictable cognitive reasons. Pick what trips you up most to unlock your personal diagnosis and lab path.
             </p>
-            <div class="hero-ctas">
-              <a href="#science" class="btn btn-secondary" id="hero-cta-primary">Skip to Full Curriculum</a>
-              <a href="#diagnostic" class="btn btn-secondary" id="hero-cta-secondary">Deepen Pattern Test</a>
+            <div class="hero-secondary-action">
+              <a href="#science" class="quiet-jump-link" id="hero-skip-link">Read Chapter 01 <span aria-hidden="true">&darr;</span></a>
             </div>
             <div class="hero-provenance">
               <span>Interactive edition adapted from</span>
@@ -86,27 +101,69 @@
             </div>
           </div>
 
-          <!-- Interactive Question Hook Card -->
+          <!-- Interactive Question Hook Card (Unmistakable Primary Action) -->
           <div class="hook-card" id="hero-hook">
             <div class="hook-picker" id="hook-picker">
               <div class="hook-head">
-                <div class="mono-label" style="color:var(--accent-brass);margin-bottom:6px;">Start Here · 15-Second Hook</div>
+                <div class="mono-label" style="color:var(--accent-brass);margin-bottom:6px;">Quick Check · 15 Seconds</div>
                 <h2>Which moments hit closest to home?</h2>
                 <p>Choose your setting, pick up to 3 struggles, and see what&rsquo;s actually happening in your brain.</p>
               </div>
 
               <div class="segmented hook-context-toggle" role="tablist" aria-label="Choose struggle context">
-                <button class="seg-btn active" role="tab" aria-selected="true" data-hook-context="work" id="hook-ctx-work">Work &amp; Meetings</button>
-                <button class="seg-btn" role="tab" aria-selected="false" data-hook-context="everyday" id="hook-ctx-everyday">Everyday Life</button>
+                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-hook-context="work" id="hook-ctx-work">Work &amp; Meetings</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hook-context="everyday" id="hook-ctx-everyday">Everyday Life</button>
               </div>
 
               <div class="hook-list" id="hook-list" role="group" aria-label="Common articulation struggles">
-                <!-- Populated by JS -->
+                <!-- Static initial fallback hydrated by JS -->
+                <button type="button" class="hook-item" data-struggle-id="w-ramble" aria-pressed="false">
+                  <span class="hook-check" aria-hidden="true"></span>
+                  <span class="hook-item-copy">
+                    <span class="hook-item-text">&ldquo;I start answering in a meeting before I know my main point.&rdquo;</span>
+                    <span class="hook-item-tag">Buries the lead · 1st 9 words set the frame</span>
+                  </span>
+                </button>
+                <button type="button" class="hook-item" data-struggle-id="w-spot" aria-pressed="false">
+                  <span class="hook-check" aria-hidden="true"></span>
+                  <span class="hook-item-copy">
+                    <span class="hook-item-text">&ldquo;I blank or stall when a leader puts me on the spot.&rdquo;</span>
+                    <span class="hook-item-tag">Bandwidth overload · 2–3 words/sec live limit</span>
+                  </span>
+                </button>
+                <button type="button" class="hook-item" data-struggle-id="w-smart" aria-pressed="false">
+                  <span class="hook-check" aria-hidden="true"></span>
+                  <span class="hook-item-copy">
+                    <span class="hook-item-text">&ldquo;I shift into stiff buzzwords or dense phrasing to sound credible.&rdquo;</span>
+                    <span class="hook-item-tag">Complexity backfire · 2006 Oppenheimer penalty</span>
+                  </span>
+                </button>
+                <button type="button" class="hook-item" data-struggle-id="w-obvious" aria-pressed="false">
+                  <span class="hook-check" aria-hidden="true"></span>
+                  <span class="hook-item-copy">
+                    <span class="hook-item-text">&ldquo;I explain a project I know cold, yet teammates still miss the point.&rdquo;</span>
+                    <span class="hook-item-tag">Curse of knowledge · 2.5% listener guess rate</span>
+                  </span>
+                </button>
+                <button type="button" class="hook-item" data-struggle-id="w-word" aria-pressed="false">
+                  <span class="hook-check" aria-hidden="true"></span>
+                  <span class="hook-item-copy">
+                    <span class="hook-item-text">&ldquo;The exact sharp word vanishes until two hours after the call.&rdquo;</span>
+                    <span class="hook-item-tag">Passive vs. active · 42,000 passive words</span>
+                  </span>
+                </button>
+                <button type="button" class="hook-item" data-struggle-id="w-email" aria-pressed="false">
+                  <span class="hook-check" aria-hidden="true"></span>
+                  <span class="hook-item-copy">
+                    <span class="hook-item-text">&ldquo;My pitches or emails feel bloated—I take 3 paragraphs to say 1 thing.&rdquo;</span>
+                    <span class="hook-item-tag">Uncompressed web · 22-word claim target</span>
+                  </span>
+                </button>
               </div>
 
               <div class="hook-footer">
                 <span class="mono-label tabular" id="hook-count">0 / 3 selected</span>
-                <button class="btn btn-primary btn-sm" id="hook-reveal-btn" disabled>Show me why &rarr;</button>
+                <button type="button" class="btn btn-primary btn-sm" id="hook-reveal-btn" disabled>Show me why &rarr;</button>
               </div>
             </div>
 
@@ -136,14 +193,14 @@
           <div class="metric-item">
             <div class="metric-value tabular" data-count="5" data-suffix=" Routes">5 Routes</div>
             <div class="metric-label">Evidence-backed frameworks to turn fuzzy thought into crisp speech</div>
-            <div class="metric-cite">Executive Protocol</div>
+            <div class="metric-cite">5 Actionable Habits</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================== CHAPTER 01: THE SCIENCE ======================== -->
-    <section class="section section-tint" id="science">
+    <section class="section section-tint" id="science" data-chapter="1">
       <div class="container">
         <div class="section-header reveal">
           <div class="kicker">Chapter 01 · Why Your Brain Jams Mid-Sentence</div>
@@ -165,14 +222,17 @@
         <article class="studio-card reveal" id="pinker-visualizer">
           <div class="studio-head">
             <div>
-              <div class="mono-label" style="color:var(--accent-forest);margin-bottom:6px;">Steven Pinker (2014) · The Sense of Style</div>
+              <div class="studio-eyebrow-row">
+                <div class="mono-label" style="color:var(--accent-forest);">Steven Pinker (2014) · The Sense of Style</div>
+                <span class="effort-badge">10s demo</span>
+              </div>
               <h3>The Web, the Tree, and the String</h3>
               <p>Switch modes or run the full translation to watch a tangled web of impressions about a film reorganize into syntax—and finally into one effortless sentence.</p>
             </div>
             <div class="segmented" role="tablist" aria-label="Pinker Translation Stage">
-              <button class="seg-btn active" role="tab" aria-selected="true" data-pinker-mode="web" id="pinker-btn-web">01. The Web</button>
-              <button class="seg-btn" role="tab" aria-selected="false" data-pinker-mode="tree" id="pinker-btn-tree">02. The Tree</button>
-              <button class="seg-btn" role="tab" aria-selected="false" data-pinker-mode="string" id="pinker-btn-string">03. The String</button>
+              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-pinker-mode="web" id="pinker-btn-web">01. The Web</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-pinker-mode="tree" id="pinker-btn-tree">02. The Tree</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-pinker-mode="string" id="pinker-btn-string">03. The String</button>
             </div>
           </div>
 
@@ -183,11 +243,8 @@
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#B57C2A"></path>
                 </marker>
               </defs>
-              <!-- Edges populated & animated by JS -->
               <g id="pinker-edges"></g>
-              <!-- Nodes populated & animated by JS -->
               <g id="pinker-nodes"></g>
-              <!-- Stage label watermark inside diagram -->
               <text id="pinker-stage-label" x="28" y="34" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4" fill="#767165">STAGE 01 · SIMULTANEOUS ASSOCIATIONS (NON-LINEAR)</text>
             </svg>
           </div>
@@ -197,22 +254,25 @@
               <span class="mono-label" id="pinker-readout-title">What happens inside your head</span>
               <p id="pinker-readout-text">Every detail fires simultaneously: the father, the ending, your own memories, the mood. There is no &ldquo;first&rdquo; or &ldquo;last&rdquo;—until you force one.</p>
             </div>
-            <button class="btn btn-primary" id="pinker-animate-btn">Animate Full Translation</button>
+            <button type="button" class="btn btn-primary" id="pinker-animate-btn">Animate Full Translation</button>
           </div>
         </article>
 
-        <!-- Interactive 1B: Levelt's Speech Pipeline -->
+        <!-- Interactive 1B: Levelt's Speech Pipeline (Paused by Default) -->
         <article class="studio-card reveal" id="levelt-pipeline">
           <div class="studio-head">
             <div>
-              <div class="mono-label" style="color:var(--accent-brass);margin-bottom:6px;">Willem Levelt (1989) · Speaking: From Intention to Articulation</div>
+              <div class="studio-eyebrow-row">
+                <div class="mono-label" style="color:var(--accent-brass);">Willem Levelt (1989) · Speaking: From Intention to Articulation</div>
+                <span class="effort-badge">15s demo</span>
+              </div>
               <h3>The Real-Time Bandwidth Constraint</h3>
-              <p>Fluent speech runs at 2–3 words every second while three systems execute simultaneously. Toggle overload mode to see how missing structure triggers tip-of-the-tongue stalls and delay signals.</p>
+              <p>Fluent speech runs at 2–3 words every second while three systems execute simultaneously. Start the stream, then toggle overload mode to see how missing structure triggers tip-of-the-tongue stalls.</p>
             </div>
             <div class="pipeline-controls">
-              <button class="btn btn-secondary btn-sm" id="pipeline-toggle-btn">Pause Stream</button>
-              <button class="toggle-chip" id="pipeline-overload-btn" aria-pressed="false">
-                <span aria-hidden="true">&#9888;</span> Simulate Overload (No Route)
+              <button type="button" class="btn btn-primary btn-sm" id="pipeline-toggle-btn" aria-pressed="false">Start Stream</button>
+              <button type="button" class="toggle-chip" id="pipeline-overload-btn" aria-pressed="false">
+                <span aria-hidden="true">&#9888;</span> Simulate Overload
               </button>
             </div>
           </div>
@@ -224,7 +284,7 @@
                 <div class="lane-sub">Choosing what to say next</div>
               </div>
               <div class="lane-track"><div class="lane-fill" id="lane-meaning"></div></div>
-              <div class="lane-status" id="status-meaning">Ready</div>
+              <div class="lane-status" id="status-meaning">Idle</div>
             </div>
             <div class="pipeline-lane">
               <div>
@@ -232,7 +292,7 @@
                 <div class="lane-sub">Building the phrase tree</div>
               </div>
               <div class="lane-track"><div class="lane-fill brass" id="lane-syntax"></div></div>
-              <div class="lane-status" id="status-syntax">Ready</div>
+              <div class="lane-status" id="status-syntax">Idle</div>
             </div>
             <div class="pipeline-lane">
               <div>
@@ -240,13 +300,13 @@
                 <div class="lane-sub">Retrieving exact word sounds</div>
               </div>
               <div class="lane-track"><div class="lane-fill" id="lane-sound"></div></div>
-              <div class="lane-status" id="status-sound">Ready</div>
+              <div class="lane-status" id="status-sound">Idle</div>
             </div>
           </div>
 
           <div class="speech-stream" aria-live="polite">
-            <div class="stream-words" id="stream-words">Initializing real-time speech stream&hellip;</div>
-            <div class="stream-meta" id="stream-meta">2.5 words / sec · Clear route</div>
+            <div class="stream-words" id="stream-words">Press &ldquo;Start Stream&rdquo; to watch three speech systems run in parallel.</div>
+            <div class="stream-meta" id="stream-meta">Paused · 2–3 words / sec target</div>
           </div>
 
           <div class="micro-notes-grid">
@@ -268,7 +328,7 @@
     </section>
 
     <!-- ======================== CHAPTER 02: CURSE OF KNOWLEDGE ======================== -->
-    <section class="section" id="curse">
+    <section class="section" id="curse" data-chapter="2">
       <div class="container">
         <div class="section-header reveal">
           <div class="kicker">Chapter 02 · Why &ldquo;Obvious&rdquo; Lands Flat</div>
@@ -290,26 +350,43 @@
           <article class="studio-card reveal" id="tapper-simulator">
             <div class="studio-head">
               <div>
-                <div class="mono-label" style="color:var(--accent-brass);margin-bottom:6px;">Interactive Stanford Lab · 1990</div>
+                <div class="studio-eyebrow-row">
+                  <div class="mono-label" style="color:var(--accent-brass);">Interactive Stanford Lab · 1990</div>
+                  <span class="effort-badge">30s lab</span>
+                </div>
                 <h3>Experience Both Sides of the Table</h3>
-                <p>Toggle perspective to see—and optionally hear—the gap between what plays inside a speaker&rsquo;s head and what actually reaches the room.</p>
+                <p>Listen to the dry taps and guess the song first—then unlock the Tapper&rsquo;s view to feel why speakers mistake internal clarity for spoken clarity.</p>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
                 <div class="segmented" role="tablist" aria-label="Perspective Toggle">
-                  <button class="seg-btn active" role="tab" aria-selected="true" data-tap-mode="listener" id="tap-mode-listener">What the Listener Hears</button>
-                  <button class="seg-btn" role="tab" aria-selected="false" data-tap-mode="tapper" id="tap-mode-tapper">Inside the Tapper&rsquo;s Mind</button>
+                  <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-tap-mode="listener" id="tap-mode-listener">Listener View</button>
+                  <button type="button" class="seg-btn is-locked" role="tab" aria-selected="false" aria-disabled="true" disabled data-tap-mode="tapper" id="tap-mode-tapper" title="Submit a guess below first to unlock">
+                    <span class="lock-icon" aria-hidden="true">&#128274;</span> Tapper&rsquo;s Mind
+                  </button>
                 </div>
-                <button class="btn btn-brass btn-sm" id="tap-audio-btn">Play Rhythm Audio</button>
+                <button type="button" class="btn btn-brass btn-sm" id="tap-audio-btn">Play Rhythm Audio</button>
               </div>
             </div>
 
-            <div class="tapper-stage">
+            <div class="tapper-stage locked" id="tapper-stage">
               <div class="tapper-meta-row">
                 <span class="mono-label" id="tap-perspective-label">Listener view · Sparse flat rhythm only</span>
-                <span class="mono-label" id="tap-song-hint" style="color:var(--accent-forest);">Hidden melody (try guessing below)</span>
+                <span class="mono-label" id="tap-song-hint" style="color:var(--accent-forest);">Hidden melody (guess below to unlock Tapper&rsquo;s view)</span>
               </div>
               <div class="tapper-bars" id="tapper-bars" aria-label="Visual rhythm waveform">
-                <!-- Populated by JS -->
+                <!-- Static initial bars hydrated by JS -->
+                <div class="tap-beat" data-beat-idx="0"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">Hap-</span></div>
+                <div class="tap-beat" data-beat-idx="1"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">py</span></div>
+                <div class="tap-beat" data-beat-idx="2"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">Birth-</span></div>
+                <div class="tap-beat" data-beat-idx="3"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">day</span></div>
+                <div class="tap-beat" data-beat-idx="4"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">to</span></div>
+                <div class="tap-beat" data-beat-idx="5"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">you</span></div>
+                <div class="tap-beat" data-beat-idx="6"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">Hap-</span></div>
+                <div class="tap-beat" data-beat-idx="7"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">py</span></div>
+                <div class="tap-beat" data-beat-idx="8"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">Birth-</span></div>
+                <div class="tap-beat" data-beat-idx="9"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">day</span></div>
+                <div class="tap-beat" data-beat-idx="10"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">to</span></div>
+                <div class="tap-beat" data-beat-idx="11"><div class="tap-bar"></div><span class="tap-lyric" aria-hidden="true">you</span></div>
               </div>
             </div>
 
@@ -318,11 +395,14 @@
                 <h4>Can you guess the tapped song?</h4>
                 <p style="font-size:14px;color:var(--ink-secondary);margin-top:4px;">Press <strong>Play Rhythm Audio</strong> in Listener mode, then pick which melody matches those dry taps.</p>
                 <div class="quiz-choices" id="tap-quiz-choices">
-                  <button class="quiz-choice" data-answer="wrong" id="tap-choice-0"><span>A. Twinkle, Twinkle, Little Star</span><span>&rarr;</span></button>
-                  <button class="quiz-choice" data-answer="correct" id="tap-choice-1"><span>B. Happy Birthday</span><span>&rarr;</span></button>
-                  <button class="quiz-choice" data-answer="wrong" id="tap-choice-2"><span>C. Jingle Bells</span><span>&rarr;</span></button>
+                  <button type="button" class="quiz-choice" data-answer="wrong" id="tap-choice-0"><span>A. Twinkle, Twinkle, Little Star</span><span aria-hidden="true">&rarr;</span></button>
+                  <button type="button" class="quiz-choice" data-answer="correct" id="tap-choice-1"><span>B. Happy Birthday</span><span aria-hidden="true">&rarr;</span></button>
+                  <button type="button" class="quiz-choice" data-answer="wrong" id="tap-choice-2"><span>C. Jingle Bells</span><span aria-hidden="true">&rarr;</span></button>
                 </div>
-                <p id="tap-quiz-feedback" style="margin-top:12px;font-size:14px;font-weight:500;color:var(--ink-secondary);min-height:1.5em;"></p>
+                <div class="tap-skip-row">
+                  <button type="button" class="quiet-inline-link" id="tap-skip-btn">Skip &amp; reveal melody</button>
+                </div>
+                <p id="tap-quiz-feedback" style="margin-top:10px;font-size:14px;font-weight:500;color:var(--ink-secondary);min-height:1.5em;"></p>
               </div>
 
               <div class="stanford-results">
@@ -353,7 +433,7 @@
     </section>
 
     <!-- ======================== CHAPTER 03: THE THREE TRAPS ======================== -->
-    <section class="section section-tint" id="traps">
+    <section class="section section-tint" id="traps" data-chapter="3">
       <div class="container">
         <div class="section-header reveal">
           <div class="kicker">Chapter 03 · The 3 Reflexes Under Pressure</div>
@@ -373,15 +453,15 @@
 
         <!-- Interactive Trap Tabs -->
         <div class="traps-tabs reveal" role="tablist" aria-label="Three Articulation Traps">
-          <button class="trap-tab active" role="tab" aria-selected="true" data-trap="trap1" id="tab-trap1">
+          <button type="button" class="trap-tab active" role="tab" aria-selected="true" aria-controls="panel-trap1" data-trap="trap1" id="tab-trap1">
             <span class="mono-label">Trap 01</span>
             <div class="trap-tab-title">Starting Before You Know Your Point</div>
           </button>
-          <button class="trap-tab" role="tab" aria-selected="false" data-trap="trap2" id="tab-trap2">
+          <button type="button" class="trap-tab" role="tab" aria-selected="false" aria-controls="panel-trap2" data-trap="trap2" id="tab-trap2">
             <span class="mono-label">Trap 02</span>
             <div class="trap-tab-title">Trying to Sound Smart</div>
           </button>
-          <button class="trap-tab" role="tab" aria-selected="false" data-trap="trap3" id="tab-trap3">
+          <button type="button" class="trap-tab" role="tab" aria-selected="false" aria-controls="panel-trap3" data-trap="trap3" id="tab-trap3">
             <span class="mono-label">Trap 03</span>
             <div class="trap-tab-title">Assuming They Can See Your Web</div>
           </button>
@@ -391,23 +471,26 @@
           <!-- Trap 01 Panel -->
           <div class="trap-panel active" id="panel-trap1" role="tabpanel" aria-labelledby="tab-trap1">
             <div class="trap-panel-head">
-              <div>
-                <div class="mono-label" style="color:var(--accent-terracotta);margin-bottom:6px;">Thinking Out Loud in Public</div>
+              <div class="trap-copy">
+                <div class="studio-eyebrow-row">
+                  <div class="mono-label" style="color:var(--accent-terracotta);">Thinking Out Loud in Public</div>
+                  <span class="effort-badge">10s demo</span>
+                </div>
                 <h3>Discovery mode feels honest—but forces listeners to edit you live</h3>
-                <p style="color:var(--ink-secondary);margin-top:8px;max-width:660px;">
+                <p>
                   When you start speaking before you pick your conclusion, you outsource your filtering to the audience. They juggle every tangent and false start hoping a point eventually arrives.
                 </p>
               </div>
               <div class="segmented" role="tablist" aria-label="Trap 1 example setting">
-                <button class="seg-btn active" role="tab" aria-selected="true" data-trap1-ctx="work" id="trap1-ctx-work">Work Meeting</button>
-                <button class="seg-btn" role="tab" aria-selected="false" data-trap1-ctx="everyday" id="trap1-ctx-everyday">Everyday Life</button>
+                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-trap1-ctx="work" id="trap1-ctx-work">Work Meeting</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-trap1-ctx="everyday" id="trap1-ctx-everyday">Everyday Life</button>
               </div>
             </div>
             <div class="compare-grid">
               <div class="compare-col bad">
                 <span class="mono-label" id="trap1-bad-label">Discovery-Mode Ramble</span>
                 <p class="compare-quote" id="trap1-bad-quote">&ldquo;So I was looking at the Q3 numbers, and actually before that I talked to Maya about the onboarding flow—which reminds me, we changed the copy in June—anyway, retention dipped a bit, maybe because of seasonality or maybe step two, so I think we should&hellip; well, we might want to rethink that screen.&rdquo;</p>
-                <p class="compare-note" id="trap1-bad-note"><strong>Listener cost:</strong> 5 open loops, buried conclusion, eroded executive presence.</p>
+                <p class="compare-note" id="trap1-bad-note"><strong>Listener cost:</strong> 5 open loops, buried conclusion, eroded presence.</p>
               </div>
               <div class="compare-col good">
                 <span class="mono-label" id="trap1-good-label">Destination-First Route</span>
@@ -419,11 +502,16 @@
 
           <!-- Trap 02 Panel: Oppenheimer Slider -->
           <div class="trap-panel" id="panel-trap2" role="tabpanel" aria-labelledby="tab-trap2">
-            <div class="mono-label" style="color:var(--accent-brass);margin-bottom:6px;">Daniel Oppenheimer (2006) · Ig Nobel Prize in Literature</div>
-            <h3>Erudite Vernacular Backfires</h3>
-            <p style="color:var(--ink-secondary);margin-top:8px;max-width:720px;">
-              In <em>&ldquo;Consequences of Erudite Vernacular Utilized Irrespective of Necessity,&rdquo;</em> Princeton psychologist Daniel Oppenheimer tested replacing ordinary words with thesaurus synonyms. Far from impressing readers, needlessly complex phrasing lowered processing fluency—and made the author look <strong>less intelligent</strong>.
-            </p>
+            <div class="trap-copy">
+              <div class="studio-eyebrow-row">
+                <div class="mono-label" style="color:var(--accent-brass);">Daniel Oppenheimer (2006) · Ig Nobel Prize in Literature</div>
+                <span class="effort-badge">10s demo</span>
+              </div>
+              <h3>Erudite Vernacular Backfires</h3>
+              <p>
+                In <em>&ldquo;Consequences of Erudite Vernacular Utilized Irrespective of Necessity,&rdquo;</em> Princeton psychologist Daniel Oppenheimer tested replacing ordinary words with thesaurus synonyms. Far from impressing readers, needlessly complex phrasing lowered processing fluency—and made the author look <strong>less intelligent</strong>.
+              </p>
+            </div>
 
             <div class="slider-wrap">
               <div class="slider-labels">
@@ -458,28 +546,29 @@
             </div>
           </div>
 
-          <!-- Trap 03 Panel -->
+          <!-- Trap 03 Panel (Fixed Literal Whitespace Around Bridge Spans) -->
           <div class="trap-panel" id="panel-trap3" role="tabpanel" aria-labelledby="tab-trap3">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;">
-              <div>
-                <div class="mono-label" style="color:var(--accent-terracotta);margin-bottom:6px;">Invisible Context Bridges</div>
+            <div class="trap-panel-head">
+              <div class="trap-copy">
+                <div class="studio-eyebrow-row">
+                  <div class="mono-label" style="color:var(--accent-terracotta);">Invisible Context Bridges</div>
+                  <span class="effort-badge">10s demo</span>
+                </div>
                 <h3>Skipping the links only you can see</h3>
-                <p style="color:var(--ink-secondary);margin-top:8px;max-width:650px;">
+                <p>
                   Because your internal web already links premise, memory, and emotion, you drop the connecting bridges aloud. When the listener looks blank, you surrender with <em>&ldquo;you kind of have to see it.&rdquo;</em>
                 </p>
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <div class="trap3-controls">
                 <div class="segmented" role="tablist" aria-label="Trap 3 example setting">
-                  <button class="seg-btn active" role="tab" aria-selected="true" data-trap3-ctx="everyday" id="trap3-ctx-everyday">Everyday Story</button>
-                  <button class="seg-btn" role="tab" aria-selected="false" data-trap3-ctx="work" id="trap3-ctx-work">Product Handoff</button>
+                  <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-trap3-ctx="everyday" id="trap3-ctx-everyday">Everyday Story</button>
+                  <button type="button" class="seg-btn" role="tab" aria-selected="false" data-trap3-ctx="work" id="trap3-ctx-work">Product Handoff</button>
                 </div>
-                <button class="btn btn-primary btn-sm" id="toggle-context-btn">Reveal Context Bridges</button>
+                <button type="button" class="btn btn-primary btn-sm" id="toggle-context-btn" aria-pressed="false">Reveal Context Bridges</button>
               </div>
             </div>
 
-            <div class="context-passage" id="context-passage">
-              &ldquo;So I watched this movie last night—<span class="ctx-gap">it was honestly really heavy, the ending hit hard</span><span class="ctx-bridge">it&rsquo;s about a man who spends his whole life trying to impress his father</span>—and then there&rsquo;s that scene near the end where <span class="ctx-gap">he finally does the thing, and it just ruins you</span><span class="ctx-bridge">after thirty years of chasing approval, he realizes his father kept every letter he ever wrote</span>. Anyway, <span class="ctx-gap">you kind of have to see it.</span><span class="ctx-bridge">that ending made me think about my own dad—that&rsquo;s why it stayed with me.&rdquo;</span>
-            </div>
+            <div class="context-passage" id="context-passage">&ldquo;So I watched this movie last night: <span class="ctx-gap">it was honestly really heavy, the ending hit hard.</span> <span class="ctx-bridge" aria-hidden="true">it&rsquo;s about a man who spends his whole life trying to impress his father.</span> And then there&rsquo;s that scene near the end where <span class="ctx-gap">he finally does the thing, and it just ruins you.</span> <span class="ctx-bridge" aria-hidden="true">after thirty years of chasing approval, he realizes his father kept every letter he ever wrote.</span> Anyway, <span class="ctx-gap">you kind of have to see it.&rdquo;</span> <span class="ctx-bridge" aria-hidden="true">that ending made me think about my own dad—that&rsquo;s why it stayed with me.&rdquo;</span></div>
 
             <p style="margin-top:14px;font-size:13.5px;color:var(--ink-secondary);" id="context-caption">
               Highlighted in <span style="color:var(--accent-terracotta);font-weight:600;">terracotta</span> are invisible assumptions—feelings referencing scenes the listener has never seen. Toggle above to insert the missing bridges.
@@ -490,7 +579,7 @@
     </section>
 
     <!-- ======================== CHAPTER 04: FIVE FRAMEWORKS ======================== -->
-    <section class="section" id="frameworks">
+    <section class="section" id="frameworks" data-chapter="4">
       <div class="container">
         <div class="section-header reveal">
           <div class="kicker">Chapter 04 · 5 Fast Fixes You Can Use Today</div>
@@ -500,11 +589,22 @@
           </p>
         </div>
 
+        <figure class="editorial-banner-figure reveal" style="margin-bottom:28px;">
+          <img src="assets/warehouse_to_shelf.jpg" alt="Editorial illustration contrasting a vast shadowed library archive with five gleaming golden vessels arranged on a sunlit foreground oak shelf" width="1024" height="768" />
+          <figcaption class="figure-caption">
+            <strong>Fig. 04 · Retrieval &amp; Craft</strong>
+            <span>Moving ideas and exact words from the shadowed warehouse onto your sunlit shelf</span>
+          </figcaption>
+        </figure>
+
         <div class="framework-list">
           <!-- Framework 01: Minto Pyramid -->
-          <article class="framework-module reveal" id="fw-minto">
+          <article class="framework-module reveal" id="fw-minto" data-lab-id="fw-minto">
             <div class="fw-body">
-              <div class="fw-num">01</div>
+              <div class="fw-head-row">
+                <div class="fw-num">01</div>
+                <span class="effort-badge">10s demo</span>
+              </div>
               <h3>Lead With Your Point</h3>
               <p>
                 Borrowing from <strong>Barbara Minto&rsquo;s Pyramid Principle</strong>, place the governing conclusion at the top—before the background, data, or chronology. You already did the thinking; deliver the answer first, then let listeners descend only as deep as they need.
@@ -512,16 +612,16 @@
               <span class="fw-cite">Barbara Minto · The Minto Pyramid Principle</span>
             </div>
             <div class="fw-lab">
-              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
-                <div class="scenario-pills" role="group" aria-label="Choose scenario">
-                  <button class="scenario-btn active" data-minto-scen="update" id="minto-scen-update">Executive Update</button>
-                  <button class="scenario-btn" data-minto-scen="delay" id="minto-scen-delay">Project Delay</button>
-                  <button class="scenario-btn" data-minto-scen="pitch" id="minto-scen-pitch">Strategy Pitch</button>
-                  <button class="scenario-btn" data-minto-scen="everyday" id="minto-scen-everyday">Everyday Request</button>
+              <div class="lab-toolbar">
+                <div class="segmented" role="group" aria-label="Choose Minto scenario">
+                  <button type="button" class="seg-btn active" aria-pressed="true" data-minto-scen="update" id="minto-scen-update">Executive Update</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-minto-scen="delay" id="minto-scen-delay">Project Delay</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-minto-scen="pitch" id="minto-scen-pitch">Strategy Pitch</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-minto-scen="everyday" id="minto-scen-everyday">Everyday Request</button>
                 </div>
-                <div class="segmented">
-                  <button class="seg-btn active" data-minto-order="top" id="minto-order-top">Top-Down</button>
-                  <button class="seg-btn" data-minto-order="bottom" id="minto-order-bottom">Bottom-Up</button>
+                <div class="segmented" role="tablist" aria-label="Minto structure order">
+                  <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-minto-order="top" id="minto-order-top">Top-Down</button>
+                  <button type="button" class="seg-btn" role="tab" aria-selected="false" data-minto-order="bottom" id="minto-order-bottom">Bottom-Up</button>
                 </div>
               </div>
               <svg id="minto-svg" class="pyramid-svg" viewBox="0 0 540 205" role="img" aria-label="Minto Pyramid diagram switching between conclusion-first and suspense order">
@@ -548,9 +648,12 @@
           </article>
 
           <!-- Framework 02: Didion One Sentence -->
-          <article class="framework-module reveal" id="fw-didion">
+          <article class="framework-module reveal" id="fw-didion" data-lab-id="fw-didion">
             <div class="fw-body">
-              <div class="fw-num">02</div>
+              <div class="fw-head-row">
+                <div class="fw-num">02</div>
+                <span class="effort-badge">45s drill</span>
+              </div>
               <h3>Find Your One Sentence First</h3>
               <p>
                 Joan Didion famously observed she wrote <em>&ldquo;entirely to find out what I&rsquo;m thinking.&rdquo;</em> Before stepping into a high-stakes conversation, compress your messy web into a single sentence of <strong>22 words or fewer</strong>. If you cannot state the core in one line, you are not ready to explain it in ten.
@@ -558,31 +661,39 @@
               <span class="fw-cite">Joan Didion (1976) · &ldquo;Why I Write&rdquo;</span>
             </div>
             <div class="fw-lab">
-              <div class="scenario-pills" role="group" aria-label="Messy thought presets">
-                <button class="scenario-btn active" data-distill-preset="0" id="distill-preset-0">Movie Story</button>
-                <button class="scenario-btn" data-distill-preset="1" id="distill-preset-1">Leadership Pivot</button>
-                <button class="scenario-btn" data-distill-preset="2" id="distill-preset-2">Book Takeaway</button>
+              <div class="lab-toolbar">
+                <div class="segmented" role="group" aria-label="Messy thought presets">
+                  <button type="button" class="seg-btn active" aria-pressed="true" data-distill-preset="0" id="distill-preset-0">Movie Story</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-distill-preset="1" id="distill-preset-1">Leadership Pivot</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-distill-preset="2" id="distill-preset-2">Book Takeaway</button>
+                </div>
               </div>
-              <div style="padding:12px 14px;background:var(--bg-inset);border-radius:4px;font-size:13px;color:var(--ink-secondary);line-height:1.5;">
+              <div class="recessed-callout">
                 <span class="mono-label" style="display:block;margin-bottom:3px;font-size:10px;">Unfiltered Brain-Dump</span>
                 <span id="distill-messy">I saw this film and there&rsquo;s a lot going on with the main character&rsquo;s dad and expectations and the ending made me emotional because of my own family stuff, honestly it&rsquo;s hard to explain.</span>
               </div>
-              <label for="distiller-input" class="mono-label" style="display:block;margin-top:14px;">Your One-Sentence Core Claim</label>
+              <div class="distiller-label-row">
+                <label for="distiller-input" class="mono-label">Your One-Sentence Core Claim</label>
+                <button type="button" class="btn btn-secondary btn-sm" id="distill-sample-btn">Try sample rewrite</button>
+              </div>
               <textarea id="distiller-input" class="distiller-textarea" placeholder="Distill the thought above into one clear, concrete sentence..."></textarea>
               <div class="distiller-metrics">
                 <span class="mono-label tabular" id="distill-word-count">0 / 22 words ideal</span>
-                <span class="mono-label" id="distill-clarity-badge" style="color:var(--accent-forest);">Ready to test</span>
+                <span class="mono-label" id="distill-clarity-badge" style="color:var(--ink-muted);">Ready to test</span>
               </div>
               <div class="distiller-feedback" id="distill-feedback">
-                Try editing or typing your own line. This lab checks sentence length, weak hedges (<em>basically, sort of, kind of, really</em>), and concrete focus.
+                Type your own line or tap <strong>Try sample rewrite</strong> to test word count and hedge-word detection.
               </div>
             </div>
           </article>
 
           <!-- Framework 03: Give Your Listener a Map -->
-          <article class="framework-module reveal" id="fw-map">
+          <article class="framework-module reveal" id="fw-map" data-lab-id="fw-map">
             <div class="fw-body">
-              <div class="fw-num">03</div>
+              <div class="fw-head-row">
+                <div class="fw-num">03</div>
+                <span class="effort-badge">10s demo</span>
+              </div>
               <h3>Give Your Listener a Map</h3>
               <p>
                 A listener cannot rewind your voice. Handing them the <em>shape</em> of what comes next—<em>&ldquo;Two moments got me. First&hellip; Second&hellip;&rdquo;</em>—creates mental shelves in working memory so information clicks into place instead of overflowing.
@@ -590,10 +701,10 @@
               <span class="fw-cite">Structural Signposting · Cognitive Load Reduction</span>
             </div>
             <div class="fw-lab" id="map-comparator">
-              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
-                <div class="segmented">
-                  <button class="seg-btn active" data-map-mode="unmapped" id="map-btn-unmapped">Unmapped Speech</button>
-                  <button class="seg-btn" data-map-mode="mapped" id="map-btn-mapped">Mapped Speech</button>
+              <div class="lab-toolbar">
+                <div class="segmented" role="tablist" aria-label="Speech structure comparison">
+                  <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-map-mode="unmapped" id="map-btn-unmapped">Unmapped Speech</button>
+                  <button type="button" class="seg-btn" role="tab" aria-selected="false" data-map-mode="mapped" id="map-btn-mapped">Mapped Speech</button>
                 </div>
                 <span class="mono-label tabular" id="map-load-readout" style="color:var(--accent-terracotta);">Listener Load: 88% (High)</span>
               </div>
@@ -618,16 +729,19 @@
                   <text x="476" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#161614">Landing</text>
                 </g>
               </svg>
-              <div style="padding:14px 16px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:4px;font-family:var(--font-serif);font-size:1.05rem;" id="map-script">
+              <div class="map-script-box" id="map-script">
                 &ldquo;There&rsquo;s a scene in the middle, and also earlier when they argue, plus the music right at the end when he walks out—oh, I forgot the diner conversation too.&rdquo;
               </div>
             </div>
           </article>
 
           <!-- Framework 04: Rubber Duck Practice Studio -->
-          <article class="framework-module reveal" id="fw-duck">
+          <article class="framework-module reveal" id="fw-duck" data-lab-id="fw-duck">
             <div class="fw-body">
-              <div class="fw-num">04</div>
+              <div class="fw-head-row">
+                <div class="fw-num">04</div>
+                <span class="effort-badge">30s / 60s drill</span>
+              </div>
               <h3>Explain It to a Rubber Duck</h3>
               <p>
                 Adapted from software engineering&rsquo;s <em>Pragmatic Programmer</em> (1999) and Michelene Chi&rsquo;s <strong>Self-Explanation Effect</strong> (1994), speaking an idea aloud to a silent listener immediately exposes hidden gaps. Every time you catch yourself saying <em>&ldquo;basically&rdquo;</em> or <em>&ldquo;you know what I mean,&rdquo;</em> you have found an unfinished bridge.
@@ -635,11 +749,17 @@
               <span class="fw-cite">Hunt &amp; Thomas (1999) · Chi et al. (1994)</span>
             </div>
             <div class="fw-lab" id="duck-timer">
-              <div class="scenario-pills" role="group" aria-label="Practice prompt selector">
-                <button class="scenario-btn active" data-duck-prompt="0" id="duck-prompt-0">Project Risk</button>
-                <button class="scenario-btn" data-duck-prompt="1" id="duck-prompt-1">Book That Changed Me</button>
-                <button class="scenario-btn" data-duck-prompt="2" id="duck-prompt-2">To a 12-Year-Old</button>
-                <button class="scenario-btn" data-duck-prompt="3" id="duck-prompt-3">Tough Feeling</button>
+              <div class="lab-toolbar duck-header-row">
+                <div class="segmented" role="group" aria-label="Practice prompt selector">
+                  <button type="button" class="seg-btn active" aria-pressed="true" data-duck-prompt="0" id="duck-prompt-0">Project Risk</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-duck-prompt="1" id="duck-prompt-1">Book Impact</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-duck-prompt="2" id="duck-prompt-2">To a 12-Year-Old</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-duck-prompt="3" id="duck-prompt-3">Tough Feeling</button>
+                </div>
+                <div class="segmented" role="tablist" aria-label="Drill duration">
+                  <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-duck-duration="30" id="duck-dur-30">30s</button>
+                  <button type="button" class="seg-btn" role="tab" aria-selected="false" data-duck-duration="60" id="duck-dur-60">60s</button>
+                </div>
               </div>
               <p id="duck-prompt-text" style="font-family:var(--font-serif);font-size:1.12rem;color:var(--ink-primary);margin-bottom:18px;">
                 &ldquo;Explain your current project&rsquo;s biggest risk in plain English—without using a single industry acronym.&rdquo;
@@ -651,18 +771,19 @@
                     <circle id="duck-ring-progress" cx="60" cy="60" r="52" fill="none" stroke="#1C3F35" stroke-width="6" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
                   </svg>
                   <div class="timer-readout">
-                    <span class="timer-sec" id="duck-sec">60</span>
+                    <span class="timer-sec" id="duck-sec">30</span>
                     <span class="timer-sub">seconds</span>
                   </div>
                 </div>
                 <div>
                   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-                    <button class="btn btn-primary btn-sm" id="duck-start-btn">Start 60s Drill</button>
-                    <button class="btn btn-secondary btn-sm" id="duck-reset-btn">Reset</button>
-                    <button class="toggle-chip" id="duck-stumble-btn">Mark Stumble (<span id="duck-stumble-count">0</span>)</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="duck-start-btn">Start 30s Drill</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="duck-reset-btn">Reset</button>
+                    <button type="button" class="toggle-chip" id="duck-stumble-btn">Mark Stumble (<span id="duck-stumble-count">0</span>)</button>
                   </div>
                   <p style="font-size:13.5px;color:var(--ink-secondary);">
-                    Tap <strong>Mark Stumble</strong> each time you hedge, restart, or lose your thread. Your next rehearsal starts directly at that timestamp.
+                    Tap <strong>Mark Stumble</strong> each time you hedge, restart, or lose your thread.
+                    <span class="kbd-hint">Press <kbd>Space</kbd> while running to mark a stumble.</span>
                   </p>
                   <div class="duck-log" id="duck-log" aria-live="polite"></div>
                 </div>
@@ -670,59 +791,57 @@
             </div>
           </article>
 
-          <!-- Framework 05: Warehouse to Shelf -->
-          <article class="framework-module wide-visual reveal" id="fw-shelf">
-            <div>
-              <div class="fw-num">05</div>
+          <!-- Framework 05: Warehouse to Shelf (Standardized 2-Column Layout + Static Chips) -->
+          <article class="framework-module reveal" id="fw-shelf" data-lab-id="fw-shelf">
+            <div class="fw-body">
+              <div class="fw-head-row">
+                <div class="fw-num">05</div>
+                <span class="effort-badge">30s drill</span>
+              </div>
               <h3>Move Your Words From the Warehouse to the Shelf</h3>
-              <p style="color:var(--ink-secondary);max-width:740px;margin-top:10px;">
+              <p>
                 Knowing 42,000 words does not mean 42,000 words are ready at 2–3 words per second. Most live in a vast, dimly lit <strong>passive warehouse</strong> you recognize while reading. Articulation draws from a small <strong>active shelf</strong> within effortless reach. Promote precision words intentionally by using them aloud in low-stakes sentences.
               </p>
               <span class="fw-cite">Brysbaert et al. (2016) · Burke et al. (1991)</span>
             </div>
 
-            <div class="shelf-split">
-              <div class="shelf-img-card">
-                <img src="assets/warehouse_to_shelf.jpg" alt="Editorial illustration contrasting a vast shadowed library archive with five gleaming golden vessels arranged on a sunlit foreground oak shelf" width="1024" height="768" />
-                <div class="figure-caption" style="padding:10px 14px;">
-                  <strong>Fig. 04 · Retrieval</strong>
-                  <span>Passive Warehouse vs. Active Shelf</span>
+            <div class="fw-lab" id="shelf-trainer">
+              <div class="vocab-proportion">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+                  <span class="mono-label" style="color:var(--ink-primary);">Active Shelf Readiness</span>
+                  <span class="mono-label tabular" id="shelf-progress-label" style="color:var(--accent-brass);">0 / 6 Promoted</span>
+                </div>
+                <div class="proportion-bar">
+                  <div class="prop-active" id="shelf-prop-active" style="width:18%;"></div>
+                  <div class="prop-passive"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-muted);margin-top:5px;">
+                  <span>Active Shelf (~8,000+ ready words)</span>
+                  <span>Passive Warehouse (~42,000 recognized)</span>
                 </div>
               </div>
 
-              <div id="shelf-trainer">
-                <div class="vocab-proportion">
-                  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-                    <span class="mono-label" style="color:var(--ink-primary);">Active Shelf Readiness</span>
-                    <span class="mono-label tabular" id="shelf-progress-label" style="color:var(--accent-brass);">0 / 6 Promoted</span>
-                  </div>
-                  <div class="proportion-bar">
-                    <div class="prop-active" id="shelf-prop-active" style="width:18%;"></div>
-                    <div class="prop-passive"></div>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-muted);margin-top:5px;">
-                    <span>Active Shelf (~8,000+ ready words)</span>
-                    <span>Passive Warehouse (~42,000 recognized)</span>
-                  </div>
-                </div>
+              <div class="word-grid" id="word-grid">
+                <button type="button" class="word-chip" data-word-idx="0" id="word-chip-0"><span class="word-chip-title">Bottleneck</span><span class="word-chip-state">In Warehouse</span></button>
+                <button type="button" class="word-chip" data-word-idx="1" id="word-chip-1"><span class="word-chip-title">Cadence</span><span class="word-chip-state">In Warehouse</span></button>
+                <button type="button" class="word-chip" data-word-idx="2" id="word-chip-2"><span class="word-chip-title">Tradeoff</span><span class="word-chip-state">In Warehouse</span></button>
+                <button type="button" class="word-chip" data-word-idx="3" id="word-chip-3"><span class="word-chip-title">Premise</span><span class="word-chip-state">In Warehouse</span></button>
+                <button type="button" class="word-chip" data-word-idx="4" id="word-chip-4"><span class="word-chip-title">Distill</span><span class="word-chip-state">In Warehouse</span></button>
+                <button type="button" class="word-chip" data-word-idx="5" id="word-chip-5"><span class="word-chip-title">Inflection</span><span class="word-chip-state">In Warehouse</span></button>
+              </div>
 
-                <div class="word-grid" id="word-grid">
-                  <!-- Populated by JS -->
-                </div>
-
-                <div class="word-detail-box" id="word-detail-box">
-                  <span class="mono-label" style="color:var(--accent-brass);">Click any word above to move it onto your shelf</span>
-                  <h4 style="margin-top:6px;" id="wd-title">Precision replaces paragraphs</h4>
-                  <p style="font-size:14px;color:var(--ink-secondary);margin-top:4px;" id="wd-def">One exact noun or verb collapses a ten-word explanation into a single crisp image—without ever sounding pretentious.</p>
-                  <div class="pair" id="wd-pair" style="display:none;">
-                    <div>
-                      <span class="mono-label" style="color:var(--accent-terracotta);font-size:10px;">Vague Draft</span>
-                      <p id="wd-weak" style="margin-top:3px;color:var(--ink-secondary);"></p>
-                    </div>
-                    <div>
-                      <span class="mono-label" style="color:var(--accent-forest);font-size:10px;">Shelf-Ready Line</span>
-                      <p id="wd-strong" style="margin-top:3px;font-weight:500;color:var(--ink-primary);"></p>
-                    </div>
+              <div class="word-detail-box" id="word-detail-box">
+                <span class="mono-label" style="color:var(--accent-brass);">Click any word above to move it onto your shelf</span>
+                <h4 style="margin-top:6px;" id="wd-title">Precision replaces paragraphs</h4>
+                <p style="font-size:14px;color:var(--ink-secondary);margin-top:4px;" id="wd-def">One exact noun or verb collapses a ten-word explanation into a single crisp image—without ever sounding pretentious.</p>
+                <div class="pair" id="wd-pair" style="display:none;">
+                  <div>
+                    <span class="mono-label" style="color:var(--accent-terracotta);font-size:10px;">Vague Draft</span>
+                    <p id="wd-weak" style="margin-top:3px;color:var(--ink-secondary);"></p>
+                  </div>
+                  <div>
+                    <span class="mono-label" style="color:var(--accent-forest);font-size:10px;">Shelf-Ready Line</span>
+                    <p id="wd-strong" style="margin-top:3px;font-weight:500;color:var(--ink-primary);"></p>
                   </div>
                 </div>
               </div>
@@ -733,10 +852,10 @@
     </section>
 
     <!-- ======================== CHAPTER 05: DIAGNOSTIC ======================== -->
-    <section class="section section-tint" id="diagnostic">
+    <section class="section section-tint" id="diagnostic" data-chapter="5">
       <div class="container-narrow">
-        <div class="section-header reveal" style="margin-bottom:2.2rem;">
-          <div class="kicker">Chapter 05 · Deepen Your Diagnosis</div>
+        <div class="section-header reveal">
+          <div class="kicker">Chapter 05 · 60-Second Diagnostic</div>
           <h2>Ready to pressure-test your pattern under real scenarios?</h2>
           <p class="lead">
             Whether you picked your struggles at the top or scrolled straight here, run three quick high-pressure scenarios to confirm your dominant trap and unlock a tailored 7-day protocol.
@@ -752,32 +871,127 @@
           </div>
 
           <div id="diag-stage">
-            <!-- Dynamically rendered by JS -->
+            <!-- Static initial fallback hydrated by JS -->
+            <div class="mono-label" style="color:var(--accent-brass);margin-bottom:8px;">Scenario 1 of 3</div>
+            <h3 class="diag-question">Someone unexpectedly asks in a meeting: &ldquo;What do you think of this proposal?&rdquo; What happens first?</h3>
+            <div class="diag-options">
+              <button type="button" class="diag-option" data-diag-trap="trap1" id="diag-opt-0">
+                <strong>I start talking to discover my answer.</strong>
+                <span>My point usually arrives halfway through—after two detours.</span>
+              </button>
+              <button type="button" class="diag-option" data-diag-trap="trap2" id="diag-opt-1">
+                <strong>I reach for more impressive, formal phrasing.</strong>
+                <span>I suddenly swap simple words for polished corporate terminology.</span>
+              </button>
+              <button type="button" class="diag-option" data-diag-trap="trap3" id="diag-opt-2">
+                <strong>I jump straight into my strongest reaction.</strong>
+                <span>I forget they haven&rsquo;t read the background notes I spent an hour on.</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================== CHAPTER 06: RESEARCH ======================== -->
-    <section class="section" id="research">
+    <section class="section" id="research" data-chapter="6">
       <div class="container">
         <div class="section-header reveal">
-          <div class="kicker">Chapter 06 · Evidence Index</div>
+          <div class="kicker">Chapter 06 · Research</div>
           <h2>Primary studies &amp; referenced works</h2>
           <p class="lead">
-            All thirteen cognitive psychology, linguistics, and rhetoric sources cited in the curriculum.
+            All thirteen cognitive psychology, linguistics, and rhetoric sources cited across this field guide.
           </p>
         </div>
 
-        <div class="research-filters reveal" role="group" aria-label="Filter research citations">
-          <button class="scenario-btn active" data-res-filter="all" id="res-filter-all">All (13)</button>
-          <button class="scenario-btn" data-res-filter="mind" id="res-filter-mind">Speech &amp; Mind</button>
-          <button class="scenario-btn" data-res-filter="traps" id="res-filter-traps">Traps &amp; Biases</button>
-          <button class="scenario-btn" data-res-filter="craft" id="res-filter-craft">Clear Frameworks</button>
+        <div class="research-filters reveal">
+          <div class="segmented" role="group" aria-label="Filter research citations">
+            <button type="button" class="seg-btn active" aria-pressed="true" data-res-filter="all" id="res-filter-all">All (13)</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-res-filter="mind" id="res-filter-mind">Speech &amp; Mind</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-res-filter="traps" id="res-filter-traps">Traps &amp; Biases</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-res-filter="craft" id="res-filter-craft">Clear Frameworks</button>
+          </div>
         </div>
 
         <div class="research-grid reveal" id="research-grid">
-          <!-- Populated by JS -->
+          <article class="research-item" data-res-cat="mind">
+            <div class="research-meta"><span class="research-tag">Speech &amp; Mind</span><span class="mono-label tabular">2014</span></div>
+            <h4>Steven Pinker</h4>
+            <div class="research-source">The Sense of Style</div>
+            <p>Models communication as encoding a simultaneous web of thoughts into a linear string of words via a syntactic tree.</p>
+          </article>
+          <article class="research-item" data-res-cat="mind">
+            <div class="research-meta"><span class="research-tag">Speech &amp; Mind</span><span class="mono-label tabular">1989</span></div>
+            <h4>Willem Levelt</h4>
+            <div class="research-source">Speaking: From Intention to Articulation</div>
+            <p>Documents fluent speech running at 2–3 words per second while coordinating meaning, grammar, and sound concurrently.</p>
+          </article>
+          <article class="research-item" data-res-cat="mind">
+            <div class="research-meta"><span class="research-tag">Speech &amp; Mind</span><span class="mono-label tabular">2016</span></div>
+            <h4>Marc Brysbaert et al.</h4>
+            <div class="research-source">Frontiers in Psychology — &ldquo;How Many Words Do We Know?&rdquo;</div>
+            <p>Estimates the average twenty-year-old native speaker recognizes roughly 42,000 lemmas—far more than they actively deploy.</p>
+          </article>
+          <article class="research-item" data-res-cat="mind">
+            <div class="research-meta"><span class="research-tag">Speech &amp; Mind</span><span class="mono-label tabular">1966</span></div>
+            <h4>Roger Brown &amp; David McNeill</h4>
+            <div class="research-source">Harvard University — Tip-of-the-Tongue</div>
+            <p>Shows speakers often retain meaning, first letter, and syllable structure even when the phonological link stalls.</p>
+          </article>
+          <article class="research-item" data-res-cat="mind">
+            <div class="research-meta"><span class="research-tag">Speech &amp; Mind</span><span class="mono-label tabular">1991</span></div>
+            <h4>Deborah Burke et al.</h4>
+            <div class="research-source">Journal of Memory and Language</div>
+            <p>Finds tip-of-the-tongue failures disproportionately strike infrequent or recently unused vocabulary.</p>
+          </article>
+          <article class="research-item" data-res-cat="traps">
+            <div class="research-meta"><span class="research-tag">Traps &amp; Biases</span><span class="mono-label tabular">1990</span></div>
+            <h4>Elizabeth Newton</h4>
+            <div class="research-source">Stanford University — Tappers &amp; Listeners</div>
+            <p>Exposes the curse of knowledge: tappers predicted 50% accuracy, while listeners guessed only 3 of 120 songs (2.5%).</p>
+          </article>
+          <article class="research-item" data-res-cat="traps">
+            <div class="research-meta"><span class="research-tag">Traps &amp; Biases</span><span class="mono-label tabular">2002</span></div>
+            <h4>Herbert Clark &amp; Jean Fox Tree</h4>
+            <div class="research-source">Cognition — &ldquo;Using uh and um in spontaneous speaking&rdquo;</div>
+            <p>Reframes &ldquo;uh&rdquo; and &ldquo;um&rdquo; as communicative signals indicating brief versus extended speech-planning delays.</p>
+          </article>
+          <article class="research-item" data-res-cat="traps">
+            <div class="research-meta"><span class="research-tag">Traps &amp; Biases</span><span class="mono-label tabular">2006</span></div>
+            <h4>Daniel Oppenheimer</h4>
+            <div class="research-source">Applied Cognitive Psychology (Ig Nobel Prize)</div>
+            <p>Demonstrates that needless complexity (&ldquo;erudite vernacular&rdquo;) lowers processing fluency and perceived author intelligence.</p>
+          </article>
+          <article class="research-item" data-res-cat="craft">
+            <div class="research-meta"><span class="research-tag">Clear Frameworks</span><span class="mono-label tabular">1987</span></div>
+            <h4>Barbara Minto</h4>
+            <div class="research-source">The Minto Pyramid Principle</div>
+            <p>Advocates leading with the governing conclusion first, then supporting it with grouped reasons and evidence.</p>
+          </article>
+          <article class="research-item" data-res-cat="craft">
+            <div class="research-meta"><span class="research-tag">Clear Frameworks</span><span class="mono-label tabular">1999</span></div>
+            <h4>Andrew Hunt &amp; David Thomas</h4>
+            <div class="research-source">The Pragmatic Programmer</div>
+            <p>Popularizes rubber duck debugging—explaining logic line by line aloud to surface hidden assumptions.</p>
+          </article>
+          <article class="research-item" data-res-cat="craft">
+            <div class="research-meta"><span class="research-tag">Clear Frameworks</span><span class="mono-label tabular">1994</span></div>
+            <h4>Michelene Chi et al.</h4>
+            <div class="research-source">Cognitive Science — Self-Explanation Effect</div>
+            <p>Proves explaining concepts to oneself aloud yields deeper comprehension and exposes missing mental links.</p>
+          </article>
+          <article class="research-item" data-res-cat="craft">
+            <div class="research-meta"><span class="research-tag">Clear Frameworks</span><span class="mono-label tabular">1976</span></div>
+            <h4>Joan Didion</h4>
+            <div class="research-source">&ldquo;Why I Write&rdquo;</div>
+            <p>Captures writing as an instrument for discovering what one actually thinks before presenting it to others.</p>
+          </article>
+          <article class="research-item" data-res-cat="craft">
+            <div class="research-meta"><span class="research-tag">Clear Frameworks</span><span class="mono-label tabular">1921</span></div>
+            <h4>Ludwig Wittgenstein</h4>
+            <div class="research-source">Tractatus Logico-Philosophicus</div>
+            <p>Closes with the enduring axiom: &ldquo;The limits of my language mean the limits of my world.&rdquo;</p>
+          </article>
         </div>
       </div>
     </section>
@@ -799,25 +1013,63 @@
             </p>
             <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
               <a href="#frameworks" class="btn btn-brass">Revisit the 5 Frameworks</a>
-              <a href="#diagnostic" class="btn btn-secondary" style="color:var(--ink-on-dark);border-color:rgba(244,240,232,0.28);">Retake Diagnostic</a>
+              <a href="#diagnostic" class="btn btn-secondary" id="finale-diag-cta" style="color:var(--ink-on-dark);border-color:rgba(244,240,232,0.28);">Take the 60s Diagnostic</a>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- Sticky Personalized Path Progress Dock -->
-    <aside class="path-dock" id="path-dock" aria-label="Your personalized reading path" hidden></aside>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
+  <!-- Accessible Slide-Over "My Path" Drawer -->
+  <div class="path-drawer-backdrop" id="path-drawer-backdrop" hidden></div>
+  <aside class="path-drawer" id="path-drawer" role="dialog" aria-modal="true" aria-labelledby="path-drawer-title" hidden tabindex="-1">
+    <div class="path-drawer-header">
       <div>
-        <strong style="font-family:var(--font-serif);letter-spacing:0.12em;color:var(--ink-on-dark);">VERBA</strong>
-        <span style="margin-left:12px;">Educational curriculum inspired by </span>
-        <a href="https://youtu.be/fALWgsuAIf0" target="_blank" rel="noopener noreferrer">&ldquo;Psychology of Verbal Intelligence&rdquo; by Psych Doodle</a>.
+        <div class="mono-label" style="color:var(--accent-brass);font-size:11px;">Personal Guide</div>
+        <h2 id="path-drawer-title">My Path</h2>
       </div>
-      <div class="mono-label" style="color:var(--ink-on-dark-muted);font-size:11px;">
-        For educational &amp; informational purposes only
+      <button type="button" class="path-drawer-close" id="path-drawer-close" aria-label="Close My Path drawer">&times;</button>
+    </div>
+    <div class="path-drawer-body" id="path-drawer-body"></div>
+    <div class="path-drawer-footer">
+      <button type="button" class="btn btn-secondary btn-sm" id="drawer-reset-btn">Reset Progress</button>
+      <span class="mono-label" id="drawer-reset-status" aria-live="polite" style="font-size:11px;color:var(--accent-forest);"></span>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-wordmark">VERBA</div>
+          <p class="footer-desc">
+            Interactive field guide adapted from <a href="https://youtu.be/fALWgsuAIf0" target="_blank" rel="noopener noreferrer">&ldquo;Psychology of Verbal Intelligence&rdquo; by Psych Doodle</a>.
+          </p>
+          <p class="footer-disclaimer">For educational &amp; informational purposes only.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Chapter navigation">
+          <div class="mono-label footer-col-title">Chapters</div>
+          <ul>
+            <li><a href="#science">The Science</a></li>
+            <li><a href="#curse">Curse of Knowledge</a></li>
+            <li><a href="#traps">Traps</a></li>
+            <li><a href="#frameworks">Frameworks</a></li>
+            <li><a href="#diagnostic">Diagnostic</a></li>
+            <li><a href="#research">Research</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-controls-col">
+          <div class="mono-label footer-col-title">Reader Controls</div>
+          <div class="footer-controls">
+            <button type="button" class="footer-control-btn" id="footer-mute-btn" aria-pressed="false">Mute Audio</button>
+            <button type="button" class="footer-control-btn" id="footer-motion-btn" aria-pressed="false">Reduce Motion</button>
+            <button type="button" class="footer-control-btn danger" id="footer-reset-btn">Reset My Progress</button>
+          </div>
+          <div class="footer-status mono-label" id="footer-status" aria-live="polite"></div>
+        </div>
       </div>
     </div>
   </footer>

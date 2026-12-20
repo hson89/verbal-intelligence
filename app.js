@@ -1,21 +1,317 @@
 /* ==========================================================================
-   VERBA — Institute of Verbal Intelligence
-   Interactive Studios & Cognitive Psychology Visualizers
+   VERBA — Interactive Field Guide
+   Unified State, Personalization Drawer, Chapter Orientation & Labs
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const osPrefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STATE_KEY = 'verba_field_guide_state_v2';
+  const LEGACY_STATE_KEY = 'verba_hook_state_v1';
 
   /* ------------------------------------------------------------------------
-     1. Reading Progress, Header Elevation, Mobile Drawer & Active Nav
+     0. Catalogs (Struggles, Tracked Labs & Trap Protocols)
+     ------------------------------------------------------------------------ */
+  const TRACKED_LABS = [
+    { id: 'fw-minto',  num: '01', title: 'Lead With Your Point',          hint: 'Minto Pyramid toggle' },
+    { id: 'fw-didion', num: '02', title: 'Find Your One Sentence First',  hint: '22-word distiller drill' },
+    { id: 'fw-map',    num: '03', title: 'Give Your Listener a Map',      hint: 'Unmapped vs. mapped speech' },
+    { id: 'fw-duck',   num: '04', title: 'Explain It to a Rubber Duck',   hint: '30s / 60s spoken drill' },
+    { id: 'fw-shelf',  num: '05', title: 'Warehouse to the Shelf',        hint: 'Active vocabulary promotion' }
+  ];
+
+  const HOOK_STRUGGLES = {
+    work: [
+      {
+        id: 'w-ramble',
+        ctxLabel: 'Work',
+        text: '“I start answering in a meeting before I know my main point.”',
+        tag: 'Buries the lead',
+        stat: '1st 9 words set the frame',
+        why: 'When you speak in discovery mode, your listener has to filter your draft live while holding five open loops.',
+        targetId: '#fw-minto',
+        recTrap: 'trap1',
+        recFramework: 'fw-minto',
+        labTitle: 'Lead With Your Point (Minto Pyramid)',
+        labHint: 'Flip an update from bottom-up ramble to conclusion-first'
+      },
+      {
+        id: 'w-spot',
+        ctxLabel: 'Work',
+        text: '“I blank or stall when a leader puts me on the spot.”',
+        tag: 'Bandwidth overload',
+        stat: '2–3 words/sec live limit',
+        why: 'Meaning, grammar, and word sounds fight for the same narrow channel under pressure—triggering “uh/um” buffering.',
+        targetId: '#levelt-pipeline',
+        recTrap: 'trap1',
+        recFramework: 'fw-duck',
+        labTitle: 'Real-Time Speech Pipeline Lab',
+        labHint: 'Watch why unrouted ideas trigger stalls & delay pings'
+      },
+      {
+        id: 'w-smart',
+        ctxLabel: 'Work',
+        text: '“I shift into stiff buzzwords or dense phrasing to sound credible.”',
+        tag: 'Complexity backfire',
+        stat: '2006 Oppenheimer penalty',
+        why: 'Big abstractions lower processing fluency—making listeners subconsciously rate you as less clear and less smart.',
+        targetId: '#traps-studio',
+        targetTab: 'trap2',
+        recTrap: 'trap2',
+        recFramework: 'fw-didion',
+        labTitle: 'Trap 02 · Erudite Vernacular Slider',
+        labHint: 'Drag complexity from 1 to 5 and watch perceived IQ drop'
+      },
+      {
+        id: 'w-obvious',
+        ctxLabel: 'Work',
+        text: '“I explain a project I know cold, yet teammates still miss the point.”',
+        tag: 'Curse of knowledge',
+        stat: '2.5% listener guess rate',
+        why: 'Once you know the full context, it feels impossible to un-know it—so you skip the exact setup others need.',
+        targetId: '#tapper-simulator',
+        recTrap: 'trap3',
+        recFramework: 'fw-map',
+        labTitle: 'Stanford Tapper vs. Listener Lab',
+        labHint: 'Hear why your “symphony” sounds like flat taps to them'
+      },
+      {
+        id: 'w-word',
+        ctxLabel: 'Work',
+        text: '“The exact sharp word vanishes until two hours after the call.”',
+        tag: 'Passive vs. active',
+        stat: '42,000 passive words',
+        why: 'Most words you know sit in a dim back warehouse, not on the front shelf ready for 2–3 words/sec conversation.',
+        targetId: '#fw-shelf',
+        recTrap: 'trap2',
+        recFramework: 'fw-shelf',
+        labTitle: 'Warehouse to Shelf Trainer',
+        labHint: 'Promote 6 crisp precision words to instant reach'
+      },
+      {
+        id: 'w-email',
+        ctxLabel: 'Work',
+        text: '“My pitches or emails feel bloated—I take 3 paragraphs to say 1 thing.”',
+        tag: 'Uncompressed web',
+        stat: '22-word claim target',
+        why: 'Without distilling your core claim first, every supporting caveat competes equally for the reader’s attention.',
+        targetId: '#fw-didion',
+        recTrap: 'trap1',
+        recFramework: 'fw-didion',
+        labTitle: 'One-Sentence Distiller (Didion)',
+        labHint: 'Trim a messy draft into one sharp, hedge-free claim'
+      }
+    ],
+    everyday: [
+      {
+        id: 'e-seeit',
+        ctxLabel: 'Everyday',
+        text: '“I try to describe a movie or moment and give up with ‘you had to be there.’”',
+        tag: 'Missing bridges',
+        stat: '20× clarity overestimation',
+        why: 'Your mind holds the whole scene and emotion at once, so you leave out the connective story links aloud.',
+        targetId: '#traps-studio',
+        targetTab: 'trap3',
+        recTrap: 'trap3',
+        recFramework: 'fw-map',
+        labTitle: 'Trap 03 · Invisible Context Bridges',
+        labHint: 'Toggle the missing bridges inside a fuzzy movie story'
+      },
+      {
+        id: 'e-web',
+        ctxLabel: 'Everyday',
+        text: '“A feeling makes total sense inside—then collapses into messy sentences.”',
+        tag: 'Web-to-string jam',
+        stat: '1 word exits at a time',
+        why: 'Thought is simultaneous and webbed; speech is brutally linear. The jam happens during translation, not thinking.',
+        targetId: '#pinker-visualizer',
+        recTrap: 'trap3',
+        recFramework: 'fw-didion',
+        labTitle: 'Pinker’s Web → Tree → String Lab',
+        labHint: 'Watch a tangled impression compress into one clean line'
+      },
+      {
+        id: 'e-story',
+        ctxLabel: 'Everyday',
+        text: '“I jump around when telling stories and lose people halfway through.”',
+        tag: 'No listener map',
+        stat: '88% → 34% cognitive load',
+        why: 'Listeners can’t rewind your voice. Without a quick map (“Two moments got me…”), details fall off their mental shelf.',
+        targetId: '#fw-map',
+        recTrap: 'trap3',
+        recFramework: 'fw-map',
+        labTitle: 'Give Your Listener a Map',
+        labHint: 'Compare tangled vs. signposted storytelling load'
+      },
+      {
+        id: 'e-tot',
+        ctxLabel: 'Everyday',
+        text: '“I freeze mid-story grasping for an ordinary word I definitely know.”',
+        tag: 'Tip-of-the-tongue',
+        stat: 'Brown & McNeill (1966)',
+        why: 'Retrieval stalls often keep meaning, first letter, and syllables intact—just briefly severing the sound link.',
+        targetId: '#levelt-pipeline',
+        recTrap: 'trap2',
+        recFramework: 'fw-shelf',
+        labTitle: 'Real-Time Speech Pipeline Lab',
+        labHint: 'See how overload breaks sound retrieval & triggers “um”'
+      },
+      {
+        id: 'e-debate',
+        ctxLabel: 'Everyday',
+        text: '“In debates with friends, my sharpest point only hits me in the shower.”',
+        tag: 'Unrehearsed route',
+        stat: 'Self-Explanation Effect',
+        why: 'Ideas you’ve only thought silently haven’t built a spoken route yet—speaking them aloud exposes the gaps fast.',
+        targetId: '#fw-duck',
+        recTrap: 'trap1',
+        recFramework: 'fw-duck',
+        labTitle: 'Rubber Duck Studio',
+        labHint: 'Spot your exact stumble points aloud before it counts'
+      },
+      {
+        id: 'e-vague',
+        ctxLabel: 'Everyday',
+        text: '“I say ‘it’s complicated’ or ‘you know what I mean’ too often.”',
+        tag: 'Unfinished claim',
+        stat: 'Hedges hide the core',
+        why: 'Filler qualifiers signal that the central idea hasn’t been narrowed to one concrete sentence yet.',
+        targetId: '#fw-didion',
+        recTrap: 'trap1',
+        recFramework: 'fw-didion',
+        labTitle: 'One-Sentence Distiller (Didion)',
+        labHint: 'Catch weak hedges and sharpen your real point'
+      }
+    ]
+  };
+
+  const allHookStruggles = [...HOOK_STRUGGLES.work, ...HOOK_STRUGGLES.everyday];
+  const validStruggleIds = new Set(allHookStruggles.map(s => s.id));
+  const validLabIds = new Set(TRACKED_LABS.map(l => l.id));
+  const findStruggle = (id) => allHookStruggles.find(s => s.id === id);
+
+  const trapProtocols = {
+    trap1: {
+      name: 'Trap 01 · Starting Before You Know Your Point',
+      summary: 'Your mind races ahead of your mouth, pushing you into public discovery mode. Build a 3-second pause before every answer so your destination comes first.',
+      days: [
+        ['Day 1–2', 'The One-Sentence Rule', 'Before two key meetings, write your opening claim in ≤ 22 words (Didion drill).'],
+        ['Day 3–4', 'Minto First Sentence', 'Deliver your recommendation first; offer supporting evidence only after pausing.'],
+        ['Day 5–6', 'Cut the Warm-Up', 'Delete the first paragraph of three draft emails before hitting send.'],
+        ['Day 7', 'Live Audit', 'Record a 60-second voice memo answering a tough question—check when your claim appears.']
+      ]
+    },
+    trap2: {
+      name: 'Trap 02 · Trying to Sound Smart',
+      summary: 'Under pressure you armor your ideas in heavy, abstract vocabulary—accidentally triggering Oppenheimer’s fluency penalty. Trade syllables for clarity.',
+      days: [
+        ['Day 1–2', 'Plain-Verb Swap', 'Replace five nominalizations (“make an assessment”) with crisp verbs (“assess”).'],
+        ['Day 3–4', '12-Year-Old Duck Drill', 'Explain one work concept aloud using zero acronyms or buzzwords.'],
+        ['Day 5–6', 'Shelf Promotion', 'Promote 2 concrete precision words (e.g., Bottleneck, Tradeoff) into real meetings.'],
+        ['Day 7', 'Oppenheimer Edit', 'Rewrite one slide or memo at Tier 1 plain clarity and measure reader reaction.']
+      ]
+    },
+    trap3: {
+      name: 'Trap 03 · Assuming They Can See Your Web',
+      summary: 'Newton’s Curse of Knowledge hits you hardest: because your mental symphony feels vivid, you forget listeners hear only isolated taps. Build explicit bridges.',
+      days: [
+        ['Day 1–2', 'Name the Shape', 'Open complex explanations with a count: “Two things matter here. First… Second…”'],
+        ['Day 3–4', 'Zero “You Have to See It”', 'Catch any vague reaction phrase and insert one concrete scene or example instead.'],
+        ['Day 5–6', 'Rubber Duck Gap Hunt', 'Run the timer aloud and flag every spot where you say “basically” or “you know.”'],
+        ['Day 7', 'Listener Mirror', 'Ask one trusted peer after a pitch: “In one sentence, what did you hear?”']
+      ]
+    }
+  };
+
+  function createDefaultState() {
+    return {
+      context: 'work',
+      selected: [],
+      revealed: false,
+      completed: [],
+      labsTried: [],
+      diagResult: null,
+      prefs: {
+        muted: false,
+        reducedMotion: false
+      }
+    };
+  }
+
+  function loadState() {
+    const base = createDefaultState();
+    try {
+      const rawV2 = localStorage.getItem(STATE_KEY);
+      if (rawV2) {
+        const p = JSON.parse(rawV2);
+        const selected = Array.isArray(p.selected) ? p.selected.filter(id => validStruggleIds.has(id)).slice(0, 3) : [];
+        const completed = Array.isArray(p.completed) ? p.completed.filter(id => validStruggleIds.has(id)) : [];
+        const labsTried = Array.isArray(p.labsTried) ? [...new Set(p.labsTried.filter(id => validLabIds.has(id)))] : [];
+        const diagResult = p.diagResult && trapProtocols[p.diagResult.trap] ? p.diagResult : null;
+        return {
+          context: p.context === 'everyday' ? 'everyday' : 'work',
+          selected,
+          revealed: Boolean(p.revealed && selected.length > 0),
+          completed,
+          labsTried,
+          diagResult,
+          prefs: {
+            muted: Boolean(p.prefs?.muted),
+            reducedMotion: Boolean(p.prefs?.reducedMotion)
+          }
+        };
+      }
+      // Migrate legacy v1 hook state if present
+      const rawV1 = localStorage.getItem(LEGACY_STATE_KEY);
+      if (rawV1) {
+        const p = JSON.parse(rawV1);
+        const selected = Array.isArray(p.selected) ? p.selected.filter(id => validStruggleIds.has(id)).slice(0, 3) : [];
+        const completed = Array.isArray(p.completed) ? p.completed.filter(id => validStruggleIds.has(id)) : [];
+        base.context = p.context === 'everyday' ? 'everyday' : 'work';
+        base.selected = selected;
+        base.revealed = Boolean(p.revealed && selected.length > 0);
+        base.completed = completed;
+      }
+    } catch (e) { /* ignore storage errors */ }
+    return base;
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    } catch (e) { /* ignore storage errors */ }
+  }
+
+  function isMotionReduced() {
+    return osPrefersReduced || state.prefs.reducedMotion;
+  }
+
+  function applyMotionPref() {
+    document.body.classList.toggle('reduce-motion', state.prefs.reducedMotion);
+    if (isMotionReduced()) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+    }
+  }
+  applyMotionPref();
+
+  /* ------------------------------------------------------------------------
+     1. Reading Progress Hairline, Mobile Nav, Chapter Rail & Active Nav
      ------------------------------------------------------------------------ */
   const progressBar = document.getElementById('reading-progress');
   const siteHeader = document.getElementById('site-header');
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileNav = document.getElementById('mobile-nav');
   const navAnchors = Array.from(document.querySelectorAll('#nav-links a'));
+  const railAnchors = Array.from(document.querySelectorAll('#chapter-rail a'));
+  const railStatus = document.getElementById('chapter-rail-status');
+  const navPathBtn = document.getElementById('nav-path-btn');
+  const navPathBadge = document.getElementById('nav-path-badge');
+  const mobilePathBtn = document.getElementById('mobile-path-btn');
+  const mobilePathBadge = document.getElementById('mobile-path-badge');
+  const finaleDiagCta = document.getElementById('finale-diag-cta');
 
   function updateScrollUI() {
     const doc = document.documentElement;
@@ -31,61 +327,60 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateScrollUI, { passive: true });
   updateScrollUI();
 
+  function setMobileNavOpen(open) {
+    if (!mobileNav || !mobileBtn) return;
+    mobileNav.hidden = !open;
+    mobileNav.classList.toggle('open', open);
+    mobileBtn.setAttribute('aria-expanded', String(open));
+  }
+
   if (mobileBtn && mobileNav) {
     mobileBtn.addEventListener('click', () => {
-      const open = mobileNav.classList.toggle('open');
-      mobileBtn.setAttribute('aria-expanded', String(open));
+      setMobileNavOpen(mobileNav.hidden);
     });
     mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileNav.classList.remove('open');
-        mobileBtn.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', () => setMobileNavOpen(false));
     });
   }
 
-  // Active nav highlighting
-  const sections = navAnchors.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if ('IntersectionObserver' in window && sections.length) {
-    const navObserver = new IntersectionObserver((entries) => {
+  // Chapter Rail & Active Nav via IntersectionObserver
+  const chapterSections = Array.from(document.querySelectorAll('section[data-chapter]'));
+  if ('IntersectionObserver' in window && chapterSections.length) {
+    const chapterObs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = '#' + entry.target.id;
-          navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
-        }
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        const chNum = String(entry.target.dataset.chapter || '1').padStart(2, '0');
+        if (railStatus) railStatus.textContent = `${chNum} / 06`;
+        railAnchors.forEach(a => a.classList.toggle('active', a.dataset.railTarget === id));
+        const href = '#' + id;
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === href));
       });
     }, { rootMargin: '-32% 0px -55% 0px' });
-    sections.forEach(sec => navObserver.observe(sec));
+    chapterSections.forEach(sec => chapterObs.observe(sec));
   }
 
-  // Scroll Reveal Animations & Metric Counters
+  // Scroll Reveal & Metric Counters
   const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !prefersReduced) {
-    const revealObs = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          if (entry.target.id === 'metrics-band') animateCounters();
-          if (entry.target.id === 'tapper-simulator') animateStanfordBars();
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => revealObs.observe(el));
-  } else {
-    reveals.forEach(el => el.classList.add('is-visible'));
-    animateStanfordBars();
+  let stanfordAnimated = false;
+  function animateStanfordBars() {
+    if (stanfordAnimated) return;
+    stanfordAnimated = true;
+    const pred = document.getElementById('stanford-pred-bar');
+    const real = document.getElementById('stanford-real-bar');
+    if (pred) pred.style.width = '50%';
+    if (real) real.style.width = '3.2%';
   }
 
   let countersDone = false;
   function animateCounters() {
-    if (countersDone || prefersReduced) return;
+    if (countersDone || isMotionReduced()) return;
     countersDone = true;
     document.querySelectorAll('[data-count]').forEach(el => {
       const target = parseFloat(el.dataset.count);
       const decimals = parseInt(el.dataset.decimals || '0', 10);
       const suffix = el.dataset.suffix || '';
-      const duration = 900;
+      const duration = 850;
       const start = performance.now();
       function step(now) {
         const p = Math.min(1, (now - start) / duration);
@@ -98,233 +393,111 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  if ('IntersectionObserver' in window && !isMotionReduced()) {
+    const revealObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          if (entry.target.id === 'metrics-band') animateCounters();
+          if (entry.target.id === 'tapper-simulator') animateStanfordBars();
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => revealObs.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-visible'));
+    animateStanfordBars();
+  }
+
   /* ------------------------------------------------------------------------
-     1B. Hero Question Hook, Personalized Diagnosis, Lab Badges & Path Dock
+     2. Unified Personalization, Hero Hook, Badges & Slide-Over "My Path"
      ------------------------------------------------------------------------ */
-  const HOOK_STORAGE_KEY = 'verba_hook_state_v1';
-  const HOOK_STRUGGLES = {
-    work: [
-      {
-        id: 'w-ramble',
-        ctxLabel: 'Work',
-        text: '“I start answering in a meeting before I know my main point.”',
-        tag: 'Buries the lead',
-        stat: '1st 9 words set the frame',
-        why: 'When you speak in discovery mode, your listener has to filter your draft live while holding five open loops.',
-        targetId: '#fw-minto',
-        labTitle: 'Lead With Your Point (Minto Pyramid)',
-        labHint: 'Flip an update from bottom-up ramble to conclusion-first'
-      },
-      {
-        id: 'w-spot',
-        ctxLabel: 'Work',
-        text: '“I blank or stall when a leader puts me on the spot.”',
-        tag: 'Bandwidth overload',
-        stat: '2–3 words/sec live limit',
-        why: 'Meaning, grammar, and word sounds fight for the same narrow channel under pressure—triggering “uh/um” buffering.',
-        targetId: '#levelt-pipeline',
-        labTitle: 'Real-Time Speech Pipeline Lab',
-        labHint: 'Watch why unrouted ideas trigger stalls & delay pings'
-      },
-      {
-        id: 'w-smart',
-        ctxLabel: 'Work',
-        text: '“I shift into stiff buzzwords or dense phrasing to sound credible.”',
-        tag: 'Complexity backfire',
-        stat: '2006 Oppenheimer penalty',
-        why: 'Big abstractions lower processing fluency—making listeners subconsciously rate you as less clear and less smart.',
-        targetId: '#traps-studio',
-        targetTab: 'trap2',
-        labTitle: 'Trap 02 · Erudite Vernacular Slider',
-        labHint: 'Drag complexity from 1 to 5 and watch perceived IQ drop'
-      },
-      {
-        id: 'w-obvious',
-        ctxLabel: 'Work',
-        text: '“I explain a project I know cold, yet teammates still miss the point.”',
-        tag: 'Curse of knowledge',
-        stat: '2.5% listener guess rate',
-        why: 'Once you know the full context, it feels impossible to un-know it—so you skip the exact setup others need.',
-        targetId: '#tapper-simulator',
-        labTitle: 'Stanford Tapper vs. Listener Lab',
-        labHint: 'Hear why your “symphony” sounds like flat taps to them'
-      },
-      {
-        id: 'w-word',
-        ctxLabel: 'Work',
-        text: '“The exact sharp word vanishes until two hours after the call.”',
-        tag: 'Passive vs. active',
-        stat: '42,000 passive words',
-        why: 'Most words you know sit in a dim back warehouse, not on the front shelf ready for 2–3 words/sec conversation.',
-        targetId: '#fw-shelf',
-        labTitle: 'Warehouse to Shelf Trainer',
-        labHint: 'Promote 6 crisp precision words to instant reach'
-      },
-      {
-        id: 'w-email',
-        ctxLabel: 'Work',
-        text: '“My pitches or emails feel bloated—I take 3 paragraphs to say 1 thing.”',
-        tag: 'Uncompressed web',
-        stat: '22-word claim target',
-        why: 'Without distilling your core claim first, every supporting caveat competes equally for the reader’s attention.',
-        targetId: '#fw-didion',
-        labTitle: 'One-Sentence Distiller (Didion)',
-        labHint: 'Trim a messy draft into one sharp, hedge-free claim'
-      }
-    ],
-    everyday: [
-      {
-        id: 'e-seeit',
-        ctxLabel: 'Everyday',
-        text: '“I try to describe a movie or moment and give up with ‘you had to be there.’”',
-        tag: 'Missing bridges',
-        stat: '20× clarity overestimation',
-        why: 'Your mind holds the whole scene and emotion at once, so you leave out the connective story links aloud.',
-        targetId: '#traps-studio',
-        targetTab: 'trap3',
-        labTitle: 'Trap 03 · Invisible Context Bridges',
-        labHint: 'Toggle the missing bridges inside a fuzzy movie story'
-      },
-      {
-        id: 'e-web',
-        ctxLabel: 'Everyday',
-        text: '“A feeling makes total sense inside—then collapses into messy sentences.”',
-        tag: 'Web-to-string jam',
-        stat: '1 word exits at a time',
-        why: 'Thought is simultaneous and webbed; speech is brutally linear. The jam happens during translation, not thinking.',
-        targetId: '#pinker-visualizer',
-        labTitle: 'Pinker’s Web → Tree → String Lab',
-        labHint: 'Watch a tangled impression compress into one clean line'
-      },
-      {
-        id: 'e-story',
-        ctxLabel: 'Everyday',
-        text: '“I jump around when telling stories and lose people halfway through.”',
-        tag: 'No listener map',
-        stat: '88% → 34% cognitive load',
-        why: 'Listeners can’t rewind your voice. Without a quick map (“Two moments got me…”), details fall off their mental shelf.',
-        targetId: '#fw-map',
-        labTitle: 'Give Your Listener a Map',
-        labHint: 'Compare tangled vs. signposted storytelling load'
-      },
-      {
-        id: 'e-tot',
-        ctxLabel: 'Everyday',
-        text: '“I freeze mid-story grasping for an ordinary word I definitely know.”',
-        tag: 'Tip-of-the-tongue',
-        stat: 'Brown & McNeill (1966)',
-        why: 'Retrieval stalls often keep meaning, first letter, and syllables intact—just briefly severing the sound link.',
-        targetId: '#levelt-pipeline',
-        labTitle: 'Real-Time Speech Pipeline Lab',
-        labHint: 'See how overload breaks sound retrieval & triggers “um”'
-      },
-      {
-        id: 'e-debate',
-        ctxLabel: 'Everyday',
-        text: '“In debates with friends, my sharpest point only hits me in the shower.”',
-        tag: 'Unrehearsed route',
-        stat: 'Self-Explanation Effect',
-        why: 'Ideas you’ve only thought silently haven’t built a spoken route yet—speaking them aloud exposes the gaps fast.',
-        targetId: '#fw-duck',
-        labTitle: '60-Second Rubber Duck Studio',
-        labHint: 'Spot your exact stumble points aloud before it counts'
-      },
-      {
-        id: 'e-vague',
-        ctxLabel: 'Everyday',
-        text: '“I say ‘it’s complicated’ or ‘you know what I mean’ too often.”',
-        tag: 'Unfinished claim',
-        stat: 'Hedges hide the core',
-        why: 'Filler qualifiers signal that the central idea hasn’t been narrowed to one concrete sentence yet.',
-        targetId: '#fw-didion',
-        labTitle: 'One-Sentence Distiller (Didion)',
-        labHint: 'Catch weak hedges and sharpen your real point'
-      }
-    ]
-  };
-
-  const allHookStruggles = [...HOOK_STRUGGLES.work, ...HOOK_STRUGGLES.everyday];
-  const findStruggle = (id) => allHookStruggles.find(s => s.id === id);
-
-  function loadHookState() {
-    const fallback = { context: 'work', selected: [], revealed: false, completed: [], dockMinimized: false };
-    try {
-      const raw = localStorage.getItem(HOOK_STORAGE_KEY);
-      if (!raw) return fallback;
-      const parsed = JSON.parse(raw);
-      const validIds = new Set(allHookStruggles.map(s => s.id));
-      const selected = Array.isArray(parsed.selected) ? parsed.selected.filter(id => validIds.has(id)).slice(0, 3) : [];
-      const completed = Array.isArray(parsed.completed) ? parsed.completed.filter(id => validIds.has(id)) : [];
-      return {
-        context: parsed.context === 'everyday' ? 'everyday' : 'work',
-        selected,
-        revealed: Boolean(parsed.revealed && selected.length > 0),
-        completed,
-        dockMinimized: Boolean(parsed.dockMinimized)
-      };
-    } catch (e) {
-      return fallback;
-    }
-  }
-
-  function saveHookState() {
-    try {
-      localStorage.setItem(HOOK_STORAGE_KEY, JSON.stringify(hookState));
-    } catch (e) { /* ignore storage errors */ }
-  }
-
-  const hookState = loadHookState();
   const hookPicker = document.getElementById('hook-picker');
   const hookResult = document.getElementById('hook-result');
   const hookList = document.getElementById('hook-list');
   const hookCount = document.getElementById('hook-count');
   const hookRevealBtn = document.getElementById('hook-reveal-btn');
   const hookCtxBtns = document.querySelectorAll('[data-hook-context]');
-  const pathDock = document.getElementById('path-dock');
   const diagHookSync = document.getElementById('diag-hook-sync');
 
+  const pathDrawer = document.getElementById('path-drawer');
+  const pathDrawerBackdrop = document.getElementById('path-drawer-backdrop');
+  const pathDrawerClose = document.getElementById('path-drawer-close');
+  const pathDrawerBody = document.getElementById('path-drawer-body');
+  const drawerResetBtn = document.getElementById('drawer-reset-btn');
+  const drawerResetStatus = document.getElementById('drawer-reset-status');
+
+  const footerMuteBtn = document.getElementById('footer-mute-btn');
+  const footerMotionBtn = document.getElementById('footer-motion-btn');
+  const footerResetBtn = document.getElementById('footer-reset-btn');
+  const footerStatus = document.getElementById('footer-status');
+
+  let lastFocusedEl = null;
+
   function getOrderedPathItems() {
-    return hookState.selected.map(findStruggle).filter(Boolean);
+    return state.selected.map(findStruggle).filter(Boolean);
   }
 
-  function jumpToStruggleLab(item) {
-    if (!item) return;
-    if (item.targetTab) {
-      const tabBtn = document.getElementById(`tab-${item.targetTab}`);
+  function updatePathBadgesUI() {
+    const count = state.labsTried.length;
+    const text = `${count}/5`;
+    if (navPathBadge) navPathBadge.textContent = text;
+    if (mobilePathBadge) mobilePathBadge.textContent = text;
+    if (finaleDiagCta) {
+      finaleDiagCta.textContent = state.diagResult ? 'Retake Diagnostic' : 'Take the 60s Diagnostic';
+    }
+  }
+
+  function markLabTried(labId) {
+    if (!validLabIds.has(labId)) return;
+    if (!state.labsTried.includes(labId)) {
+      state.labsTried.push(labId);
+      saveState();
+      updatePathBadgesUI();
+      if (pathDrawer && !pathDrawer.hidden) renderPathDrawer();
+    }
+  }
+
+  function jumpToTarget(selector, tabId = null) {
+    closePathDrawer();
+    setMobileNavOpen(false);
+    if (tabId) {
+      const tabBtn = document.getElementById(`tab-${tabId}`);
       if (tabBtn) tabBtn.click();
       const tabStrip = document.querySelector('.traps-tabs');
       if (tabStrip) {
-        tabStrip.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        tabStrip.scrollIntoView({ behavior: isMotionReduced() ? 'auto' : 'smooth', block: 'start' });
         return;
       }
     }
-    const targetEl = document.querySelector(item.targetId);
+    const targetEl = document.querySelector(selector);
     if (targetEl) {
-      targetEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      targetEl.scrollIntoView({ behavior: isMotionReduced() ? 'auto' : 'smooth', block: 'start' });
     }
   }
 
   function toggleStepCompleted(id) {
-    const idx = hookState.completed.indexOf(id);
-    if (idx >= 0) hookState.completed.splice(idx, 1);
-    else hookState.completed.push(id);
-    saveHookState();
+    const idx = state.completed.indexOf(id);
+    if (idx >= 0) state.completed.splice(idx, 1);
+    else state.completed.push(id);
+    saveState();
     syncPersonalizedUI();
   }
 
   function renderHookPicker() {
     if (!hookList) return;
     hookCtxBtns.forEach(btn => {
-      const active = btn.dataset.hookContext === hookState.context;
+      const active = btn.dataset.hookContext === state.context;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', String(active));
     });
 
-    const items = HOOK_STRUGGLES[hookState.context] || HOOK_STRUGGLES.work;
-    const atMax = hookState.selected.length >= 3;
+    const items = HOOK_STRUGGLES[state.context] || HOOK_STRUGGLES.work;
+    const atMax = state.selected.length >= 3;
 
     hookList.innerHTML = items.map(item => {
-      const isSelected = hookState.selected.includes(item.id);
+      const isSelected = state.selected.includes(item.id);
       const isDisabled = atMax && !isSelected;
       return `
         <button type="button" class="hook-item${isSelected ? ' selected' : ''}${isDisabled ? ' disabled' : ''}" data-struggle-id="${item.id}" aria-pressed="${isSelected}" ${isDisabled ? 'aria-disabled="true"' : ''}>
@@ -337,7 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }).join('');
 
-    const otherCtxCount = hookState.selected.filter(id => !items.some(i => i.id === id)).length;
+    const otherCtxCount = state.selected.filter(id => !items.some(i => i.id === id)).length;
     const existingNote = hookPicker?.querySelector('.hook-cross-note');
     if (existingNote) existingNote.remove();
     if (otherCtxCount > 0 && hookPicker) {
@@ -350,21 +523,23 @@ document.addEventListener('DOMContentLoaded', () => {
     hookList.querySelectorAll('.hook-item').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.struggleId;
-        const pos = hookState.selected.indexOf(id);
+        const pos = state.selected.indexOf(id);
         if (pos >= 0) {
-          hookState.selected.splice(pos, 1);
-        } else if (hookState.selected.length < 3) {
-          hookState.selected.push(id);
+          state.selected.splice(pos, 1);
+        } else if (state.selected.length < 3) {
+          state.selected.push(id);
         } else {
           return;
         }
-        saveHookState();
+        saveState();
         renderHookPicker();
+        applyRecommendations();
+        if (pathDrawer && !pathDrawer.hidden) renderPathDrawer();
       });
     });
 
-    if (hookCount) hookCount.textContent = `${hookState.selected.length} / 3 selected`;
-    if (hookRevealBtn) hookRevealBtn.disabled = hookState.selected.length === 0;
+    if (hookCount) hookCount.textContent = `${state.selected.length} / 3 selected`;
+    if (hookRevealBtn) hookRevealBtn.disabled = state.selected.length === 0;
   }
 
   function renderHookResult() {
@@ -372,12 +547,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const items = getOrderedPathItems();
     if (!items.length) return;
 
-    const doneCount = items.filter(i => hookState.completed.includes(i.id)).length;
+    const doneCount = items.filter(i => state.completed.includes(i.id)).length;
     const headline = items.length === 1
       ? `Your bottleneck: ${items[0].tag}`
       : items.length === 2
-        ? `Two linked friction points detected`
-        : `Your 3-part articulation bottleneck`;
+        ? 'Two linked friction points detected'
+        : 'Your 3-part articulation bottleneck';
 
     const primarySummary = items.length === 1
       ? items[0].why
@@ -406,7 +581,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <div class="hook-path-list">
         ${items.map((item, idx) => {
-          const isDone = hookState.completed.includes(item.id);
+          const isDone = state.completed.includes(item.id);
           return `
             <button type="button" class="hook-path-step${isDone ? ' done' : ''}" data-path-jump="${item.id}">
               <span class="hook-step-num">${isDone ? '&#10003;' : idx + 1}</span>
@@ -421,122 +596,99 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
 
       <div class="hook-result-footer">
-        <span style="font-size:12px;color:var(--ink-muted);">Matched labs below are badged <strong>★ Picked for you</strong>.</span>
-        <a href="#diagnostic" class="mono-label" style="color:var(--accent-forest);text-decoration:underline;text-underline-offset:3px;">Pressure-test in Ch. 05 &rarr;</a>
+        <span style="font-size:12px;color:var(--ink-muted);">Matched Traps &amp; Labs show a brass <strong>Recommended for you</strong> badge.</span>
+        <button type="button" class="quiet-inline-link" id="hook-open-drawer-btn">Open My Path &rarr;</button>
       </div>
     `;
 
     hookResult.querySelector('#hook-edit-btn')?.addEventListener('click', () => {
-      hookState.revealed = false;
-      saveHookState();
+      state.revealed = false;
+      saveState();
       syncPersonalizedUI();
     });
+
+    hookResult.querySelector('#hook-open-drawer-btn')?.addEventListener('click', openPathDrawer);
 
     hookResult.querySelectorAll('[data-path-jump]').forEach(btn => {
       btn.addEventListener('click', () => {
         const item = findStruggle(btn.dataset.pathJump);
-        jumpToStruggleLab(item);
+        if (item) jumpToTarget(item.targetId, item.targetTab || null);
       });
     });
   }
 
-  function applyLabBadges() {
-    // Clear existing injected badges & highlights
+  function applyRecommendations() {
     document.querySelectorAll('.picked-badge-row').forEach(el => el.remove());
     document.querySelectorAll('.lab-picked').forEach(el => el.classList.remove('lab-picked'));
     document.querySelectorAll('.trap-tab-picked').forEach(el => el.classList.remove('trap-tab-picked'));
 
-    if (!hookState.revealed || !hookState.selected.length) return;
-
     const items = getOrderedPathItems();
-    const seenTargets = new Set();
+    if (!items.length) return;
 
-    items.forEach((item, idx) => {
-      const targetKey = item.targetTab ? `tab:${item.targetTab}` : item.targetId;
-      if (seenTargets.has(targetKey)) return;
-      seenTargets.add(targetKey);
+    const seenMounts = new Set();
 
-      let badgeMount = null;
-      if (item.targetTab) {
-        const tabBtn = document.getElementById(`tab-${item.targetTab}`);
-        if (tabBtn) tabBtn.classList.add('trap-tab-picked');
-        const studio = document.querySelector(item.targetId);
-        if (studio) studio.classList.add('lab-picked');
-        badgeMount = document.getElementById(`panel-${item.targetTab}`);
-      } else {
-        badgeMount = document.querySelector(item.targetId);
-        if (badgeMount) badgeMount.classList.add('lab-picked');
-      }
+    function mountBadge(mountEl, item, labelText, withDoneBtn) {
+      if (!mountEl) return;
+      const key = mountEl.id;
+      if (seenMounts.has(key)) return;
+      seenMounts.add(key);
 
-      if (!badgeMount) return;
-
-      const isDone = hookState.completed.includes(item.id);
+      const isDone = state.completed.includes(item.id);
       const row = document.createElement('div');
       row.className = 'picked-badge-row';
       row.innerHTML = `
         <div class="picked-badge-meta">
-          <span class="picked-badge">&#9733; Picked for you · Step ${idx + 1}</span>
-          <span class="picked-reason">${item.tag}: ${item.labHint}</span>
+          <span class="picked-badge">&#9733; Recommended for you</span>
+          <span class="picked-reason">${labelText}</span>
         </div>
-        <button type="button" class="picked-done-btn${isDone ? ' is-done' : ''}" data-badge-done="${item.id}">
-          ${isDone ? '&#10003; Completed' : 'Mark step done'}
-        </button>
+        ${withDoneBtn
+          ? `<button type="button" class="picked-done-btn${isDone ? ' is-done' : ''}" data-badge-done="${item.id}">${isDone ? '&#10003; Completed' : 'Mark done'}</button>`
+          : ''}
       `;
-
-      row.querySelector('[data-badge-done]').addEventListener('click', () => {
-        toggleStepCompleted(item.id);
-      });
-
-      badgeMount.prepend(row);
-    });
-  }
-
-  function renderPathDock() {
-    if (!pathDock) return;
-    if (!hookState.revealed || !hookState.selected.length) {
-      pathDock.hidden = true;
-      return;
+      if (withDoneBtn) {
+        row.querySelector('[data-badge-done]')?.addEventListener('click', () => toggleStepCompleted(item.id));
+      }
+      mountEl.prepend(row);
     }
-    const items = getOrderedPathItems();
-    const doneCount = items.filter(i => hookState.completed.includes(i.id)).length;
-    const nextItem = items.find(i => !hookState.completed.includes(i.id)) || null;
 
-    pathDock.hidden = false;
-    pathDock.classList.toggle('minimized', hookState.dockMinimized);
-    pathDock.innerHTML = `
-      <div class="path-dock-info">
-        <span class="path-dock-kicker">Path · ${doneCount} / ${items.length} done</span>
-      </div>
-      <div class="path-dock-steps">
-        ${items.map((item, idx) => {
-          const isDone = hookState.completed.includes(item.id);
-          return `<button type="button" class="path-dock-pill${isDone ? ' done' : ''}" data-dock-jump="${item.id}" title="${item.labTitle}">${isDone ? '&#10003;' : idx + 1}</button>`;
-        }).join('')}
-      </div>
-      ${nextItem
-        ? `<button type="button" class="path-dock-next" id="path-dock-next-btn">Next lab &rarr;</button>`
-        : `<a href="#diagnostic" class="path-dock-next">Check Pattern &rarr;</a>`}
-      <button type="button" class="path-dock-toggle" id="path-dock-toggle" aria-label="${hookState.dockMinimized ? 'Expand path tracker' : 'Minimize path tracker'}">${hookState.dockMinimized ? '+' : '&minus;'}</button>
-    `;
+    items.forEach((item) => {
+      // Always attach brass Recommended badge to matching Trap tab & panel (Ch. 03)
+      if (item.recTrap) {
+        const trapTab = document.getElementById(`tab-${item.recTrap}`);
+        if (trapTab) trapTab.classList.add('trap-tab-picked');
+        const studio = document.getElementById('traps-studio');
+        if (studio) studio.classList.add('lab-picked');
+        const trapPanel = document.getElementById(`panel-${item.recTrap}`);
+        mountBadge(trapPanel, item, `Matches “${item.tag}”`, item.targetTab === item.recTrap);
+      }
 
-    pathDock.querySelectorAll('[data-dock-jump]').forEach(btn => {
-      btn.addEventListener('click', () => jumpToStruggleLab(findStruggle(btn.dataset.dockJump)));
-    });
-    pathDock.querySelector('#path-dock-next-btn')?.addEventListener('click', () => jumpToStruggleLab(nextItem));
-    pathDock.querySelector('#path-dock-toggle')?.addEventListener('click', () => {
-      hookState.dockMinimized = !hookState.dockMinimized;
-      saveHookState();
-      renderPathDock();
+      // Always attach brass Recommended badge to matching Framework lab (Ch. 04)
+      if (item.recFramework) {
+        const fwEl = document.getElementById(item.recFramework);
+        if (fwEl) {
+          fwEl.classList.add('lab-picked');
+          mountBadge(fwEl, item, `Matches “${item.tag}”`, item.targetId === `#${item.recFramework}`);
+        }
+      }
+
+      // Direct Ch. 01 / Ch. 02 labs when diagnosis revealed
+      if (state.revealed && (item.targetId === '#pinker-visualizer' || item.targetId === '#levelt-pipeline' || item.targetId === '#tapper-simulator')) {
+        const targetEl = document.querySelector(item.targetId);
+        if (targetEl) {
+          targetEl.classList.add('lab-picked');
+          mountBadge(targetEl, item, `${item.tag}: ${item.labHint}`, true);
+        }
+      }
     });
   }
 
   function renderDiagHookSync() {
     if (!diagHookSync) return;
-    if (!hookState.revealed || !hookState.selected.length) {
+    const items = getOrderedPathItems();
+    if (!items.length) {
       diagHookSync.hidden = true;
       return;
     }
-    const items = getOrderedPathItems();
     diagHookSync.hidden = false;
     diagHookSync.innerHTML = `
       <span><strong>Pressure-testing your top picks:</strong> see which reflex dominates live.</span>
@@ -546,63 +698,279 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   }
 
+  function renderPathDrawer() {
+    if (!pathDrawerBody) return;
+    const items = getOrderedPathItems();
+    const triedCount = state.labsTried.length;
+    const diagInfo = state.diagResult ? trapProtocols[state.diagResult.trap] : null;
+
+    const diagnosisHTML = items.length || diagInfo
+      ? `
+        <div class="drawer-card">
+          <div class="mono-label" style="color:var(--accent-brass);font-size:10.5px;">Active Diagnosis</div>
+          ${diagInfo
+            ? `<p style="margin-top:6px;font-weight:600;color:var(--ink-primary);font-size:14px;">${diagInfo.name}</p>
+               <p style="margin-top:4px;font-size:12.5px;color:var(--ink-secondary);line-height:1.45;">Confirmed via Chapter 05 diagnostic.</p>`
+            : `<p style="margin-top:6px;font-size:13px;color:var(--ink-secondary);line-height:1.45;">Based on your ${items.length} selected struggle${items.length > 1 ? 's' : ''}. Run Chapter 05 anytime to confirm your dominant reflex.</p>`}
+          ${items.length
+            ? `<div class="drawer-chip-list">${items.map(i => `<span class="drawer-chip">${i.tag}</span>`).join('')}</div>`
+            : ''}
+        </div>
+      `
+      : `
+        <div class="drawer-card">
+          <div class="mono-label" style="color:var(--accent-brass);font-size:10.5px;">No Struggles Picked Yet</div>
+          <p style="margin-top:6px;font-size:13px;color:var(--ink-secondary);line-height:1.5;">Choose up to 3 common struggles at the top of the guide to highlight matching Traps and Frameworks.</p>
+          <button type="button" class="btn btn-secondary btn-sm" style="margin-top:10px;" id="drawer-go-hero">Pick My Struggles &rarr;</button>
+        </div>
+      `;
+
+    const recommendedHTML = items.length
+      ? `
+        <div>
+          <div class="drawer-section-title">
+            <span class="mono-label" style="color:var(--ink-primary);">Recommended Labs</span>
+          </div>
+          <div class="drawer-list">
+            ${items.map(item => `
+              <button type="button" class="drawer-jump-btn" data-drawer-jump="${item.targetId}" data-drawer-tab="${item.targetTab || ''}">
+                <div>
+                  <strong>${item.labTitle}</strong>
+                  <span>${item.labHint}</span>
+                </div>
+                <span class="mono-label" style="color:var(--accent-forest);font-size:11px;">Go &rarr;</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `
+      : '';
+
+    const checklistHTML = `
+      <div>
+        <div class="drawer-section-title">
+          <span class="mono-label" style="color:var(--ink-primary);">5 Frameworks Checklist</span>
+          <span class="mono-label tabular" style="color:var(--accent-brass);">${triedCount} / 5 labs tried</span>
+        </div>
+        <div class="drawer-list">
+          ${TRACKED_LABS.map(lab => {
+            const tried = state.labsTried.includes(lab.id);
+            return `
+              <div class="drawer-check-item${tried ? ' tried' : ''}">
+                <button type="button" class="drawer-check-left" data-drawer-toggle-lab="${lab.id}" aria-pressed="${tried}">
+                  <span class="drawer-check-box" aria-hidden="true">${tried ? '&#10003;' : ''}</span>
+                  <span>
+                    <strong style="display:block;font-size:13px;color:var(--ink-primary);line-height:1.25;">${lab.num}. ${lab.title}</strong>
+                    <span style="display:block;font-size:11.5px;color:var(--ink-secondary);">${lab.hint}</span>
+                  </span>
+                </button>
+                <button type="button" class="quiet-inline-link" data-drawer-jump="#${lab.id}" data-drawer-tab="">Open</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    pathDrawerBody.innerHTML = diagnosisHTML + recommendedHTML + checklistHTML;
+
+    pathDrawerBody.querySelector('#drawer-go-hero')?.addEventListener('click', () => jumpToTarget('#hero-hook'));
+    pathDrawerBody.querySelectorAll('[data-drawer-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        jumpToTarget(btn.dataset.drawerJump, btn.dataset.drawerTab || null);
+      });
+    });
+    pathDrawerBody.querySelectorAll('[data-drawer-toggle-lab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.drawerToggleLab;
+        const pos = state.labsTried.indexOf(id);
+        if (pos >= 0) state.labsTried.splice(pos, 1);
+        else state.labsTried.push(id);
+        saveState();
+        updatePathBadgesUI();
+        renderPathDrawer();
+      });
+    });
+  }
+
+  function getFocusableInDrawer() {
+    if (!pathDrawer) return [];
+    return Array.from(pathDrawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+  }
+
+  function openPathDrawer() {
+    if (!pathDrawer || !pathDrawerBackdrop) return;
+    setMobileNavOpen(false);
+    lastFocusedEl = document.activeElement;
+    renderPathDrawer();
+    pathDrawerBackdrop.hidden = false;
+    pathDrawer.hidden = false;
+    if (navPathBtn) navPathBtn.setAttribute('aria-expanded', 'true');
+    if (mobilePathBtn) mobilePathBtn.setAttribute('aria-expanded', 'true');
+    if (drawerResetStatus) drawerResetStatus.textContent = '';
+    pathDrawerClose?.focus();
+  }
+
+  function closePathDrawer() {
+    if (!pathDrawer || !pathDrawerBackdrop || pathDrawer.hidden) return;
+    pathDrawer.hidden = true;
+    pathDrawerBackdrop.hidden = true;
+    if (navPathBtn) navPathBtn.setAttribute('aria-expanded', 'false');
+    if (mobilePathBtn) mobilePathBtn.setAttribute('aria-expanded', 'false');
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+  }
+
+  navPathBtn?.addEventListener('click', openPathDrawer);
+  mobilePathBtn?.addEventListener('click', openPathDrawer);
+  pathDrawerClose?.addEventListener('click', closePathDrawer);
+  pathDrawerBackdrop?.addEventListener('click', closePathDrawer);
+
+  document.addEventListener('keydown', (e) => {
+    if (!pathDrawer || pathDrawer.hidden) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closePathDrawer();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = getFocusableInDrawer();
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
   function syncPersonalizedUI() {
     if (hookPicker && hookResult) {
-      hookPicker.hidden = hookState.revealed;
-      hookResult.hidden = !hookState.revealed;
+      hookPicker.hidden = state.revealed;
+      hookResult.hidden = !state.revealed;
     }
-    if (hookState.revealed) {
+    if (state.revealed) {
       renderHookResult();
     } else {
       renderHookPicker();
     }
-    applyLabBadges();
-    renderPathDock();
+    applyRecommendations();
     renderDiagHookSync();
+    updatePathBadgesUI();
+    if (pathDrawer && !pathDrawer.hidden) renderPathDrawer();
   }
 
   hookCtxBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      hookState.context = btn.dataset.hookContext;
-      saveHookState();
+      state.context = btn.dataset.hookContext;
+      saveState();
       renderHookPicker();
     });
   });
 
-  if (hookRevealBtn) {
-    hookRevealBtn.addEventListener('click', () => {
-      if (!hookState.selected.length) return;
-      hookState.revealed = true;
-      hookState.dockMinimized = false;
-      saveHookState();
-      syncPersonalizedUI();
+  hookRevealBtn?.addEventListener('click', () => {
+    if (!state.selected.length) return;
+    state.revealed = true;
+    saveState();
+    syncPersonalizedUI();
+  });
+
+  function resetAllProgress(statusEl) {
+    try {
+      localStorage.removeItem(STATE_KEY);
+      localStorage.removeItem(LEGACY_STATE_KEY);
+    } catch (e) { /* ignore */ }
+    const savedPrefs = { ...state.prefs };
+    state = createDefaultState();
+    state.prefs = savedPrefs;
+    saveState();
+
+    // Reset shelf chips visually
+    promotedSet.clear();
+    document.querySelectorAll('.word-chip').forEach(btn => {
+      btn.classList.remove('promoted');
+      const st = btn.querySelector('.word-chip-state');
+      if (st) st.textContent = 'In Warehouse';
     });
+    const shelfProg = document.getElementById('shelf-progress-label');
+    const shelfBar = document.getElementById('shelf-prop-active');
+    const wdPair = document.getElementById('wd-pair');
+    if (shelfProg) shelfProg.textContent = '0 / 6 Promoted';
+    if (shelfBar) shelfBar.style.width = '18%';
+    if (wdPair) wdPair.style.display = 'none';
+
+    // Reset diagnostic
+    diagStep = 0;
+    diagScores = { trap1: 0, trap2: 0, trap3: 0 };
+    renderDiagnostic();
+    syncPersonalizedUI();
+
+    if (statusEl) {
+      statusEl.textContent = 'Progress reset';
+      setTimeout(() => { statusEl.textContent = ''; }, 2600);
+    }
   }
 
-  syncPersonalizedUI();
+  drawerResetBtn?.addEventListener('click', () => resetAllProgress(drawerResetStatus));
+  footerResetBtn?.addEventListener('click', () => resetAllProgress(footerStatus));
+
+  function syncFooterControls() {
+    if (footerMuteBtn) {
+      footerMuteBtn.setAttribute('aria-pressed', String(state.prefs.muted));
+      footerMuteBtn.classList.toggle('active', state.prefs.muted);
+      footerMuteBtn.textContent = state.prefs.muted ? 'Audio Muted' : 'Mute Audio';
+    }
+    if (footerMotionBtn) {
+      footerMotionBtn.setAttribute('aria-pressed', String(state.prefs.reducedMotion));
+      footerMotionBtn.classList.toggle('active', state.prefs.reducedMotion);
+      footerMotionBtn.textContent = state.prefs.reducedMotion ? 'Motion Reduced' : 'Reduce Motion';
+    }
+  }
+
+  footerMuteBtn?.addEventListener('click', () => {
+    state.prefs.muted = !state.prefs.muted;
+    saveState();
+    syncFooterControls();
+    if (footerStatus) {
+      footerStatus.textContent = state.prefs.muted ? 'Audio muted' : 'Audio enabled';
+      setTimeout(() => { footerStatus.textContent = ''; }, 2000);
+    }
+  });
+
+  footerMotionBtn?.addEventListener('click', () => {
+    state.prefs.reducedMotion = !state.prefs.reducedMotion;
+    saveState();
+    applyMotionPref();
+    syncFooterControls();
+    if (footerStatus) {
+      footerStatus.textContent = state.prefs.reducedMotion ? 'Reduced motion on' : 'Standard motion on';
+      setTimeout(() => { footerStatus.textContent = ''; }, 2000);
+    }
+  });
+
+  syncFooterControls();
 
   /* ------------------------------------------------------------------------
-     2. Chapter 01A: Steven Pinker's Web -> Tree -> String Visualizer
+     3. Chapter 01A: Steven Pinker's Web -> Tree -> String Visualizer
      ------------------------------------------------------------------------ */
   const pinkerNodesData = [
-    { id: 'n1', label: 'A man',         w: 96,  web: [110, 125], tree: [155, 118], str: [65, 170],  role: 'core' },
-    { id: 'n2', label: 'Lifelong chase',w: 118, web: [265, 82],  tree: [285, 118], str: [180, 170], role: 'core' },
+    { id: 'n1', label: 'A man',             w: 96,  web: [110, 125], tree: [155, 118], str: [65, 170],  role: 'core' },
+    { id: 'n2', label: 'Lifelong chase',    w: 118, web: [265, 82],  tree: [285, 118], str: [180, 170], role: 'core' },
     { id: 'n3', label: "Father's approval", w: 132, web: [420, 112], tree: [215, 224], str: [315, 170], role: 'brass' },
-    { id: 'n4', label: 'The ending',    w: 104, web: [215, 228], tree: [465, 118], str: [445, 170], role: 'core' },
-    { id: 'n5', label: 'My own dad',    w: 106, web: [535, 232], tree: [565, 224], str: [565, 170], role: 'brass' },
-    { id: 'n6', label: 'Quiet ache',    w: 102, web: [625, 122], tree: [385, 62],  str: [685, 170], role: 'muted' },
-    { id: 'n7', label: 'Memory link',   w: 106, web: [375, 248], tree: [385, 265], str: [385, 272], role: 'muted' },
+    { id: 'n4', label: 'The ending',        w: 104, web: [215, 228], tree: [465, 118], str: [445, 170], role: 'core' },
+    { id: 'n5', label: 'My own dad',        w: 106, web: [535, 232], tree: [565, 224], str: [565, 170], role: 'brass' },
+    { id: 'n6', label: 'Quiet ache',        w: 102, web: [625, 122], tree: [385, 62],  str: [685, 170], role: 'muted' },
+    { id: 'n7', label: 'Memory link',       w: 106, web: [375, 248], tree: [385, 265], str: [385, 272], role: 'muted' }
   ];
 
-  const webEdges = [
-    [0,1],[0,2],[0,3],[1,2],[1,5],[2,3],[2,4],[2,6],[3,4],[3,6],[4,5],[4,6],[1,6],[0,6]
-  ];
-  const treeEdges = [
-    [5,0],[5,1],[5,3],[0,2],[3,4],[2,6],[4,6]
-  ];
-  const stringEdges = [
-    [0,1],[1,2],[2,3],[3,4],[4,5]
-  ];
+  const webEdges = [[0,1],[0,2],[0,3],[1,2],[1,5],[2,3],[2,4],[2,6],[3,4],[3,6],[4,5],[4,6],[1,6],[0,6]];
+  const treeEdges = [[5,0],[5,1],[5,3],[0,2],[3,4],[2,6],[4,6]];
+  const stringEdges = [[0,1],[1,2],[2,3],[3,4],[4,5]];
 
   const pinkerEdgesEl = document.getElementById('pinker-edges');
   const pinkerNodesEl = document.getElementById('pinker-nodes');
@@ -687,9 +1055,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'stroke-dasharray': mode === 'web' ? '4 4' : 'none',
         class: 'pinker-edge'
       };
-      if (mode === 'string') {
-        attrs['marker-end'] = 'url(#arrow-brass)';
-      }
+      if (mode === 'string') attrs['marker-end'] = 'url(#arrow-brass)';
       pinkerEdgesEl.appendChild(svgEl('line', attrs));
     });
   }
@@ -731,24 +1097,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  if (pinkerAnimateBtn) {
-    pinkerAnimateBtn.addEventListener('click', () => {
-      clearTimeout(pinkerAnimTimer);
-      setPinkerMode('web');
-      pinkerAnimTimer = setTimeout(() => {
-        setPinkerMode('tree');
-        pinkerAnimTimer = setTimeout(() => {
-          setPinkerMode('string');
-        }, 1450);
-      }, 1250);
-    });
-  }
+  pinkerAnimateBtn?.addEventListener('click', () => {
+    clearTimeout(pinkerAnimTimer);
+    if (isMotionReduced()) {
+      setPinkerMode('string');
+      return;
+    }
+    setPinkerMode('web');
+    pinkerAnimTimer = setTimeout(() => {
+      setPinkerMode('tree');
+      pinkerAnimTimer = setTimeout(() => setPinkerMode('string'), 1450);
+    }, 1250);
+  });
 
   initPinkerSVG();
 
   /* ------------------------------------------------------------------------
-     3. Chapter 01B: Levelt's Real-Time Speech Pipeline
+     4. Chapter 01B: Levelt's Speech Pipeline (Paused by Default + Viewport Gate)
      ------------------------------------------------------------------------ */
+  const leveltSection = document.getElementById('levelt-pipeline');
   const laneMeaning = document.getElementById('lane-meaning');
   const laneSyntax = document.getElementById('lane-syntax');
   const laneSound = document.getElementById('lane-sound');
@@ -763,13 +1130,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const clearTokens = ['Two', 'moments', 'stayed', 'with', 'me.', 'First,', 'he', 'quietly', 'kept', 'every', 'letter.'];
   const overloadTokens = ['So', 'basically', '<span class="filler">uh</span>', 'it’s', 'about', '<span class="filler">um…</span>', 'that', 'scene', 'where', '<span class="filler">uh</span>', 'you', 'kind', 'of', 'have', 'to', 'see', 'it.'];
 
-  let pipeRunning = true;
+  let pipeRunning = false;
   let pipeOverload = false;
   let pipeIdx = 0;
   let pipeInterval = null;
 
-  function tickPipeline() {
-    if (!pipeRunning || !laneMeaning) return;
+  function renderPipelineStep() {
+    if (!laneMeaning) return;
     const tokens = pipeOverload ? overloadTokens : clearTokens;
     const slice = tokens.slice(0, (pipeIdx % tokens.length) + 1).join(' ');
     const tok = tokens[pipeIdx % tokens.length];
@@ -796,32 +1163,66 @@ document.addEventListener('DOMContentLoaded', () => {
     pipeIdx++;
   }
 
+  function pausePipeline(label = 'Resume Stream') {
+    clearInterval(pipeInterval);
+    pipeInterval = null;
+    pipeRunning = false;
+    if (pipelineToggleBtn) {
+      pipelineToggleBtn.textContent = label;
+      pipelineToggleBtn.setAttribute('aria-pressed', 'false');
+    }
+  }
+
   function startPipeline() {
     clearInterval(pipeInterval);
-    tickPipeline();
-    pipeInterval = setInterval(tickPipeline, pipeOverload ? 620 : 460);
+    pipeRunning = true;
+    if (pipelineToggleBtn) {
+      pipelineToggleBtn.textContent = 'Pause Stream';
+      pipelineToggleBtn.setAttribute('aria-pressed', 'true');
+    }
+    renderPipelineStep();
+    const delay = isMotionReduced() ? 1200 : (pipeOverload ? 620 : 460);
+    pipeInterval = setInterval(() => {
+      if (pipeRunning) renderPipelineStep();
+    }, delay);
   }
 
-  if (pipelineToggleBtn) {
-    pipelineToggleBtn.addEventListener('click', () => {
-      pipeRunning = !pipeRunning;
-      pipelineToggleBtn.textContent = pipeRunning ? 'Pause Stream' : 'Resume Stream';
-    });
-  }
-
-  if (pipelineOverloadBtn) {
-    pipelineOverloadBtn.addEventListener('click', () => {
-      pipeOverload = !pipeOverload;
-      pipeIdx = 0;
-      pipelineOverloadBtn.classList.toggle('active', pipeOverload);
-      pipelineOverloadBtn.setAttribute('aria-pressed', String(pipeOverload));
+  pipelineToggleBtn?.addEventListener('click', () => {
+    if (pipeRunning) {
+      pausePipeline('Resume Stream');
+      if (streamMeta) streamMeta.textContent = 'Paused · 2–3 words / sec target';
+    } else {
       startPipeline();
-    });
+    }
+  });
+
+  pipelineOverloadBtn?.addEventListener('click', () => {
+    pipeOverload = !pipeOverload;
+    pipeIdx = pipeOverload ? 2 : 0; // Show overload immediately if clicked while paused
+    pipelineOverloadBtn.classList.toggle('active', pipeOverload);
+    pipelineOverloadBtn.setAttribute('aria-pressed', String(pipeOverload));
+    if (pipeRunning) {
+      startPipeline();
+    } else {
+      renderPipelineStep();
+    }
+  });
+
+  // Auto-pause stream when scrolled out of the viewport
+  if ('IntersectionObserver' in window && leveltSection) {
+    const leveltObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting && pipeRunning) {
+          pausePipeline('Resume Stream');
+          if (streamMeta) streamMeta.textContent = 'Paused off-screen · Click Resume';
+        }
+      });
+    }, { threshold: 0.08 });
+    leveltObs.observe(leveltSection);
   }
-  startPipeline();
 
   /* ------------------------------------------------------------------------
-     4. Chapter 02: Stanford Tappers & Listeners Experiment (Newton, 1990)
+     5. Chapter 02: Stanford Tappers & Listeners Lab (Spoiler-Locked + Mute)
      ------------------------------------------------------------------------ */
   const happyBirthday = [
     { h: 52, freq: 261.63, dt: 240, lyric: 'Hap-' },
@@ -838,9 +1239,12 @@ document.addEventListener('DOMContentLoaded', () => {
     { h: 82, freq: 349.23, dt: 580, lyric: 'you' }
   ];
 
-  const tapperBarsEl = document.getElementById('tapper-bars');
+  const tapperStage = document.getElementById('tapper-stage');
+  const tapperListenerBtn = document.getElementById('tap-mode-listener');
+  const tapperTapperBtn = document.getElementById('tap-mode-tapper');
   const tapModeBtns = document.querySelectorAll('[data-tap-mode]');
   const tapAudioBtn = document.getElementById('tap-audio-btn');
+  const tapSkipBtn = document.getElementById('tap-skip-btn');
   const tapPerspectiveLabel = document.getElementById('tap-perspective-label');
   const tapSongHint = document.getElementById('tap-song-hint');
   const tapChoices = document.querySelectorAll('#tap-quiz-choices .quiz-choice');
@@ -851,16 +1255,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let audioCtx = null;
   let audioPlaying = false;
 
-  if (tapperBarsEl) {
-    tapperBarsEl.innerHTML = happyBirthday.map((n, i) => `
-      <div class="tap-beat" data-beat-idx="${i}">
-        <div class="tap-bar"></div>
-        <span class="tap-lyric">${n.lyric}</span>
-      </div>
-    `).join('');
-  }
-
   function setTapMode(mode) {
+    if (mode === 'tapper' && !tapQuizSolved) return;
     tapMode = mode;
     tapModeBtns.forEach(btn => {
       const active = btn.dataset.tapMode === mode;
@@ -886,14 +1282,43 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tapSongHint) {
       tapSongHint.textContent = mode === 'tapper' || tapQuizSolved
         ? 'Melody revealed: “Happy Birthday”'
-        : 'Hidden melody (try guessing below)';
+        : 'Hidden melody (guess below to unlock Tapper’s view)';
     }
   }
 
-  tapModeBtns.forEach(btn => btn.addEventListener('click', () => setTapMode(btn.dataset.tapMode)));
+  function unlockTapper(switchToTapper = false) {
+    tapQuizSolved = true;
+    if (tapperTapperBtn) {
+      tapperTapperBtn.disabled = false;
+      tapperTapperBtn.removeAttribute('aria-disabled');
+      tapperTapperBtn.removeAttribute('title');
+      tapperTapperBtn.classList.remove('is-locked');
+      tapperTapperBtn.textContent = "Tapper's Mind";
+    }
+    if (tapperStage) tapperStage.classList.remove('locked');
+    document.querySelectorAll('.tap-lyric').forEach(el => el.removeAttribute('aria-hidden'));
+    if (tapSkipBtn) tapSkipBtn.hidden = true;
+    if (tapSongHint) tapSongHint.textContent = 'Melody revealed: “Happy Birthday”';
+    animateStanfordBars();
+    if (switchToTapper) setTapMode('tapper');
+  }
+
+  tapModeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      setTapMode(btn.dataset.tapMode);
+    });
+  });
+
+  tapSkipBtn?.addEventListener('click', () => {
+    unlockTapper(true);
+    if (tapFeedback) {
+      tapFeedback.innerHTML = '<span style="color:var(--accent-forest);">Unlocked—now compare <strong>Listener View</strong> with <strong>Tapper’s Mind</strong> to feel the gap.</span>';
+    }
+  });
 
   function playNote(freq, isMelody, durationMs) {
-    if (!audioCtx) return;
+    if (!audioCtx || state.prefs.muted) return;
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
@@ -908,63 +1333,55 @@ document.addEventListener('DOMContentLoaded', () => {
     osc.stop(now + (isMelody ? 0.5 : 0.08));
   }
 
-  if (tapAudioBtn) {
-    tapAudioBtn.addEventListener('click', () => {
-      if (audioPlaying) return;
+  tapAudioBtn?.addEventListener('click', () => {
+    if (audioPlaying) return;
+    if (!state.prefs.muted) {
       try {
         const AudioContextCls = window.AudioContext || window.webkitAudioContext;
         if (AudioContextCls && !audioCtx) audioCtx = new AudioContextCls();
         if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       } catch (e) { /* visual fallback only */ }
+    }
 
-      audioPlaying = true;
-      tapAudioBtn.textContent = 'Playing…';
-      let elapsed = 0;
-      const beats = document.querySelectorAll('.tap-beat');
-      happyBirthday.forEach((n, i) => {
-        setTimeout(() => {
-          beats.forEach(b => b.classList.remove('active'));
-          if (beats[i]) beats[i].classList.add('active');
-          playNote(n.freq, tapMode === 'tapper', n.dt);
-        }, elapsed);
-        elapsed += n.dt;
-      });
+    audioPlaying = true;
+    tapAudioBtn.textContent = state.prefs.muted ? 'Playing (muted)…' : 'Playing…';
+    let elapsed = 0;
+    const beats = document.querySelectorAll('.tap-beat');
+    happyBirthday.forEach((n, i) => {
       setTimeout(() => {
         beats.forEach(b => b.classList.remove('active'));
-        audioPlaying = false;
-        tapAudioBtn.textContent = 'Play Rhythm Audio';
-      }, elapsed + 220);
+        if (beats[i]) beats[i].classList.add('active');
+        playNote(n.freq, tapMode === 'tapper', n.dt);
+      }, elapsed);
+      elapsed += n.dt;
     });
-  }
-
-  let stanfordAnimated = false;
-  function animateStanfordBars() {
-    if (stanfordAnimated) return;
-    stanfordAnimated = true;
-    const pred = document.getElementById('stanford-pred-bar');
-    const real = document.getElementById('stanford-real-bar');
-    if (pred) pred.style.width = '50%';
-    if (real) real.style.width = '3.2%'; // visually legible representation of 2.5%
-  }
+    setTimeout(() => {
+      beats.forEach(b => b.classList.remove('active'));
+      audioPlaying = false;
+      tapAudioBtn.textContent = 'Play Rhythm Audio';
+    }, elapsed + 220);
+  });
 
   tapChoices.forEach(btn => {
     btn.addEventListener('click', () => {
-      tapQuizSolved = true;
       tapChoices.forEach(c => c.classList.remove('correct', 'wrong'));
       if (btn.dataset.answer === 'correct') {
         btn.classList.add('correct');
-        tapFeedback.innerHTML = '<span style="color:var(--accent-forest);">Correct—it was <em>Happy Birthday</em>. Now toggle to <strong>Inside the Tapper’s Mind</strong> to feel why the speaker thought it was obvious.</span>';
+        if (tapFeedback) {
+          tapFeedback.innerHTML = '<span style="color:var(--accent-forest);">Correct—it was <em>Happy Birthday</em>. Tap <strong>Tapper’s Mind</strong> above to feel why speakers assume it’s obvious.</span>';
+        }
       } else {
         btn.classList.add('wrong');
-        tapFeedback.innerHTML = '<span style="color:var(--accent-terracotta);">Hard, right? That was <em>Happy Birthday</em>—just like the 97.5% of listeners in Elizabeth Newton’s study who couldn’t hear the melody.</span>';
+        if (tapFeedback) {
+          tapFeedback.innerHTML = '<span style="color:var(--accent-terracotta);">Hard, right? That was <em>Happy Birthday</em>—just like the 97.5% of listeners in Elizabeth Newton’s study who couldn’t hear the melody.</span>';
+        }
       }
-      if (tapSongHint) tapSongHint.textContent = 'Melody revealed: “Happy Birthday”';
-      animateStanfordBars();
+      unlockTapper(false);
     });
   });
 
   /* ------------------------------------------------------------------------
-     5. Chapter 03: Three Traps Tabs, Oppenheimer Slider & Context Bridge
+     6. Chapter 03: Three Traps, Oppenheimer Slider & Trap 03 Clean Spacing
      ------------------------------------------------------------------------ */
   const trapTabs = document.querySelectorAll('.trap-tab');
   const trapPanels = document.querySelectorAll('.trap-panel');
@@ -981,7 +1398,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Oppenheimer (2006) Slider Data
+  // Oppenheimer (2006) Slider
   const oppTiers = [
     {
       label: 'Tier 1 of 5 · Classic Clarity',
@@ -1016,29 +1433,27 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const oppSlider = document.getElementById('oppenheimer-slider');
-  if (oppSlider) {
-    oppSlider.addEventListener('input', () => {
-      const t = oppTiers[parseInt(oppSlider.value, 10) - 1];
-      document.getElementById('opp-tier-label').textContent = t.label;
-      document.getElementById('opp-tier-label').style.color = t.color;
-      document.getElementById('opp-sentence').textContent = t.sentence;
-      document.getElementById('opp-verdict').textContent = t.verdict;
-      document.getElementById('opp-fluency-val').textContent = `${t.fluency}%`;
-      document.getElementById('opp-fluency-val').style.color = t.color;
-      document.getElementById('opp-fluency-bar').style.width = `${t.fluency}%`;
-      document.getElementById('opp-fluency-bar').style.background = t.color;
-      document.getElementById('opp-intel-val').textContent = `${t.intel}%`;
-      document.getElementById('opp-intel-val').style.color = t.color;
-      document.getElementById('opp-intel-bar').style.width = `${t.intel}%`;
-      document.getElementById('opp-intel-bar').style.background = t.color;
-    });
-  }
+  oppSlider?.addEventListener('input', () => {
+    const t = oppTiers[parseInt(oppSlider.value, 10) - 1];
+    document.getElementById('opp-tier-label').textContent = t.label;
+    document.getElementById('opp-tier-label').style.color = t.color;
+    document.getElementById('opp-sentence').textContent = t.sentence;
+    document.getElementById('opp-verdict').textContent = t.verdict;
+    document.getElementById('opp-fluency-val').textContent = `${t.fluency}%`;
+    document.getElementById('opp-fluency-val').style.color = t.color;
+    document.getElementById('opp-fluency-bar').style.width = `${t.fluency}%`;
+    document.getElementById('opp-fluency-bar').style.background = t.color;
+    document.getElementById('opp-intel-val').textContent = `${t.intel}%`;
+    document.getElementById('opp-intel-val').style.color = t.color;
+    document.getElementById('opp-intel-bar').style.width = `${t.intel}%`;
+    document.getElementById('opp-intel-bar').style.background = t.color;
+  });
 
   // Trap 01 Work / Everyday Example Toggle
   const trap1Examples = {
     work: {
       badQuote: '“So I was looking at the Q3 numbers, and actually before that I talked to Maya about the onboarding flow—which reminds me, we changed the copy in June—anyway, retention dipped a bit, maybe because of seasonality or maybe step two, so I think we should… well, we might want to rethink that screen.”',
-      badNote: '<strong>Listener cost:</strong> 5 open loops, buried conclusion, eroded executive presence.',
+      badNote: '<strong>Listener cost:</strong> 5 open loops, buried conclusion, eroded presence.',
       goodQuote: '“We should redesign onboarding step two this sprint. That single screen is driving half our Q3 drop-off—confirmed by Maya’s cohort data, not seasonality. Let me walk through the two numbers that convinced me.”',
       goodNote: '<strong>Listener win:</strong> Clear claim in 9 words. Every following sentence attaches cleanly to a hook.'
     },
@@ -1066,16 +1481,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Context Bridges Toggle (Trap 03 — Everyday Story vs. Product Handoff)
+  // Trap 03 Context Bridges (Literal whitespace + aria-hidden sync)
   const trap3Examples = {
     everyday: {
-      html: '“So I watched this movie last night—<span class="ctx-gap">it was honestly really heavy, the ending hit hard</span><span class="ctx-bridge">it’s about a man who spends his whole life trying to impress his father</span>—and then there’s that scene near the end where <span class="ctx-gap">he finally does the thing, and it just ruins you</span><span class="ctx-bridge">after thirty years of chasing approval, he realizes his father kept every letter he ever wrote</span>. Anyway, <span class="ctx-gap">you kind of have to see it.</span><span class="ctx-bridge">that ending made me think about my own dad—that’s why it stayed with me.”</span>',
+      html: '&ldquo;So I watched this movie last night: <span class="ctx-gap">it was honestly really heavy, the ending hit hard.</span> <span class="ctx-bridge" aria-hidden="true">it&rsquo;s about a man who spends his whole life trying to impress his father.</span> And then there&rsquo;s that scene near the end where <span class="ctx-gap">he finally does the thing, and it just ruins you.</span> <span class="ctx-bridge" aria-hidden="true">after thirty years of chasing approval, he realizes his father kept every letter he ever wrote.</span> Anyway, <span class="ctx-gap">you kind of have to see it.&rdquo;</span> <span class="ctx-bridge" aria-hidden="true">that ending made me think about my own dad—that&rsquo;s why it stayed with me.&rdquo;</span>',
       hiddenNote: 'Highlighted in <span style="color:var(--accent-terracotta);font-weight:600;">terracotta</span> are invisible assumptions—feelings referencing scenes the listener has never seen. Toggle above to insert the missing bridges.',
       revealedNote: 'Highlighted in <span style="color:var(--accent-forest);font-weight:600;">Oxford green</span> are explicit bridges that invite the listener directly into your web.'
     },
     work: {
-      html: '“So about the checkout issue—<span class="ctx-gap">it’s kind of broken right now and users are annoyed</span><span class="ctx-bridge">returning mobile users can’t finish checkout when their card expires</span>—we talked about it yesterday and <span class="ctx-gap">decided to hold off on that thing</span><span class="ctx-bridge">paused Tuesday’s promo email until engineering patches the retry screen</span>. So <span class="ctx-gap">let’s sync on next steps soon.”</span><span class="ctx-bridge">I need design sign-off on the fallback message by 3 PM today.”</span>',
-      hiddenNote: 'Highlighted in <span style="color:var(--accent-terracotta);font-weight:600;">terracotta</span> are vague pronouns and missing stakes only you remember from yesterday’s thread.',
+      html: '&ldquo;So about the checkout issue: <span class="ctx-gap">it&rsquo;s kind of broken right now and users are annoyed.</span> <span class="ctx-bridge" aria-hidden="true">returning mobile users can&rsquo;t finish checkout when their card expires.</span> We talked about it yesterday and <span class="ctx-gap">decided to hold off on that thing.</span> <span class="ctx-bridge" aria-hidden="true">paused Tuesday&rsquo;s promo email until engineering patches the retry screen.</span> So <span class="ctx-gap">let&rsquo;s sync on next steps soon.&rdquo;</span> <span class="ctx-bridge" aria-hidden="true">I need design sign-off on the fallback message by 3 PM today.&rdquo;</span>',
+      hiddenNote: 'Highlighted in <span style="color:var(--accent-terracotta);font-weight:600;">terracotta</span> are vague pronouns and missing stakes only you remember from yesterday&rsquo;s thread.',
       revealedNote: 'Highlighted in <span style="color:var(--accent-forest);font-weight:600;">Oxford green</span> are concrete nouns, decisions, and deadlines anyone on the team can act on immediately.'
     }
   };
@@ -1084,9 +1499,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const contextPassage = document.getElementById('context-passage');
   const contextCaption = document.getElementById('context-caption');
 
-  function updateTrap3Caption(revealed) {
-    if (!contextCaption) return;
-    contextCaption.innerHTML = revealed ? trap3Examples[trap3Ctx].revealedNote : trap3Examples[trap3Ctx].hiddenNote;
+  function syncTrap3A11y(revealed) {
+    if (!contextPassage) return;
+    contextPassage.querySelectorAll('.ctx-gap').forEach(el => el.setAttribute('aria-hidden', String(revealed)));
+    contextPassage.querySelectorAll('.ctx-bridge').forEach(el => el.setAttribute('aria-hidden', String(!revealed)));
+    if (contextCaption) {
+      contextCaption.innerHTML = revealed ? trap3Examples[trap3Ctx].revealedNote : trap3Examples[trap3Ctx].hiddenNote;
+    }
   }
 
   document.querySelectorAll('[data-trap3-ctx]').forEach(btn => {
@@ -1098,7 +1517,7 @@ document.addEventListener('DOMContentLoaded', () => {
         b.setAttribute('aria-selected', String(active));
       });
       if (contextPassage) contextPassage.innerHTML = trap3Examples[trap3Ctx].html;
-      updateTrap3Caption(Boolean(contextPassage?.classList.contains('revealed')));
+      syncTrap3A11y(Boolean(contextPassage?.classList.contains('revealed')));
     });
   });
 
@@ -1106,12 +1525,13 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleContextBtn.addEventListener('click', () => {
       const revealed = contextPassage.classList.toggle('revealed');
       toggleContextBtn.textContent = revealed ? 'Hide Context Bridges' : 'Reveal Context Bridges';
-      updateTrap3Caption(revealed);
+      toggleContextBtn.setAttribute('aria-pressed', String(revealed));
+      syncTrap3A11y(revealed);
     });
   }
 
   /* ------------------------------------------------------------------------
-     6. Chapter 04: Five Frameworks Micro-Labs
+     7. Chapter 04: Five Frameworks Micro-Labs (Tracked in My Path)
      ------------------------------------------------------------------------ */
 
   // 01. Minto Pyramid
@@ -1171,20 +1591,30 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-minto-scen]').forEach(btn => {
     btn.addEventListener('click', () => {
       mintoScen = btn.dataset.mintoScen;
-      document.querySelectorAll('[data-minto-scen]').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('[data-minto-scen]').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       updateMinto();
+      markLabTried('fw-minto');
     });
   });
 
   document.querySelectorAll('[data-minto-order]').forEach(btn => {
     btn.addEventListener('click', () => {
       mintoOrder = btn.dataset.mintoOrder;
-      document.querySelectorAll('[data-minto-order]').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('[data-minto-order]').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
       updateMinto();
+      markLabTried('fw-minto');
     });
   });
 
-  // 02. Didion One-Sentence Distiller
+  // 02. Didion One-Sentence Distiller (Starts empty + Try sample rewrite)
   const distillPresets = [
     {
       messy: "I saw this film and there's a lot going on with the main character's dad and expectations and the ending made me emotional because of my own family stuff, honestly it's hard to explain.",
@@ -1200,8 +1630,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
+  let currentDistillPreset = 0;
   const distillMessyEl = document.getElementById('distill-messy');
   const distillInput = document.getElementById('distiller-input');
+  const distillSampleBtn = document.getElementById('distill-sample-btn');
   const distillCount = document.getElementById('distill-word-count');
   const distillBadge = document.getElementById('distill-clarity-badge');
   const distillFeedback = document.getElementById('distill-feedback');
@@ -1211,12 +1643,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const text = (distillInput?.value || '').trim();
     const words = text ? text.split(/\s+/).length : 0;
     const hedges = text.match(hedgeRegex) || [];
-    distillCount.textContent = `${words} / 22 words ideal`;
+    if (distillCount) distillCount.textContent = `${words} / 22 words ideal`;
 
     if (!words) {
-      distillBadge.textContent = 'Ready to test';
-      distillBadge.style.color = 'var(--ink-muted)';
-      distillFeedback.textContent = 'Type one sentence capturing the single claim you want the listener to remember.';
+      if (distillBadge) {
+        distillBadge.textContent = 'Ready to test';
+        distillBadge.style.color = 'var(--ink-muted)';
+      }
+      if (distillFeedback) {
+        distillFeedback.innerHTML = 'Type your own line or tap <strong>Try sample rewrite</strong> to test word count and hedge-word detection.';
+      }
       return;
     }
 
@@ -1237,17 +1673,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-distill-preset]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const p = distillPresets[parseInt(btn.dataset.distillPreset, 10)];
-      document.querySelectorAll('[data-distill-preset]').forEach(b => b.classList.toggle('active', b === btn));
-      distillMessyEl.textContent = p.messy;
-      distillInput.value = p.sample;
+      currentDistillPreset = parseInt(btn.dataset.distillPreset, 10);
+      const p = distillPresets[currentDistillPreset];
+      document.querySelectorAll('[data-distill-preset]').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (distillMessyEl) distillMessyEl.textContent = p.messy;
+      if (distillInput) distillInput.value = '';
       evaluateDistiller();
     });
   });
 
+  distillSampleBtn?.addEventListener('click', () => {
+    if (!distillInput) return;
+    distillInput.value = distillPresets[currentDistillPreset].sample;
+    evaluateDistiller();
+    markLabTried('fw-didion');
+  });
+
   if (distillInput) {
-    distillInput.value = distillPresets[0].sample;
-    distillInput.addEventListener('input', evaluateDistiller);
+    distillInput.addEventListener('input', () => {
+      evaluateDistiller();
+      if (distillInput.value.trim().length > 8) markLabTried('fw-didion');
+    });
     evaluateDistiller();
   }
 
@@ -1261,7 +1711,11 @@ document.addEventListener('DOMContentLoaded', () => {
   mapBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const mapped = btn.dataset.mapMode === 'mapped';
-      mapBtns.forEach(b => b.classList.toggle('active', b === btn));
+      mapBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
       if (mapUnmappedPath) mapUnmappedPath.style.opacity = mapped ? '0.12' : '1';
       if (mapMappedPath) mapMappedPath.style.opacity = mapped ? '1' : '0';
       if (mapLoadReadout) {
@@ -1273,10 +1727,11 @@ document.addEventListener('DOMContentLoaded', () => {
           ? '“<strong>Two moments got me.</strong> <em>First</em>, the diner silence where neither admits pride. <em>Second</em>, the ending when he finds every letter saved in a drawer—which hit close to home.”'
           : '“There’s a scene in the middle, and also earlier when they argue, plus the music right at the end when he walks out—oh, I forgot the diner conversation too.”';
       }
+      markLabTried('fw-map');
     });
   });
 
-  // 04. Rubber Duck 60-Second Self-Explanation Studio
+  // 04. Rubber Duck Studio (30s/60s Toggle + Spacebar Stumble Shortcut)
   const duckPrompts = [
     "“Explain your current project's biggest risk in plain English—without using a single industry acronym.”",
     "“Explain why one book, film, or conversation changed how you see people—in two clear moments.”",
@@ -1293,7 +1748,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const duckPromptText = document.getElementById('duck-prompt-text');
 
   const CIRC = 2 * Math.PI * 52; // 326.73
-  let duckRemaining = 60;
+  let duckDuration = 30;
+  let duckRemaining = 30;
   let duckTimerId = null;
   let duckRunning = false;
   let stumbles = 0;
@@ -1301,68 +1757,98 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateDuckUI() {
     if (duckSecEl) duckSecEl.textContent = String(duckRemaining);
     if (duckRing) {
-      const offset = CIRC * (1 - duckRemaining / 60);
-      duckRing.style.strokeDashoffset = String(offset);
-      duckRing.style.stroke = duckRemaining <= 10 ? '#B57C2A' : '#1C3F35';
+      const ratio = duckDuration > 0 ? duckRemaining / duckDuration : 0;
+      duckRing.style.strokeDashoffset = String(CIRC * (1 - ratio));
+      duckRing.style.stroke = duckRemaining <= 8 ? '#B57C2A' : '#1C3F35';
     }
+  }
+
+  function resetDuckTimer() {
+    clearInterval(duckTimerId);
+    duckRunning = false;
+    duckRemaining = duckDuration;
+    stumbles = 0;
+    if (duckStartBtn) duckStartBtn.textContent = `Start ${duckDuration}s Drill`;
+    if (duckStumbleCountEl) duckStumbleCountEl.textContent = '0';
+    if (duckLog) duckLog.innerHTML = '';
+    updateDuckUI();
+  }
+
+  function recordDuckStumble() {
+    stumbles++;
+    if (duckStumbleCountEl) duckStumbleCountEl.textContent = String(stumbles);
+    const sec = Math.max(0, duckDuration - duckRemaining);
+    const tag = document.createElement('span');
+    tag.className = 'stumble-tag';
+    tag.textContent = `Gap @ ${sec}s`;
+    duckLog?.appendChild(tag);
+    markLabTried('fw-duck');
   }
 
   document.querySelectorAll('[data-duck-prompt]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-duck-prompt]').forEach(b => b.classList.toggle('active', b === btn));
-      duckPromptText.textContent = duckPrompts[parseInt(btn.dataset.duckPrompt, 10)];
+      document.querySelectorAll('[data-duck-prompt]').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (duckPromptText) duckPromptText.textContent = duckPrompts[parseInt(btn.dataset.duckPrompt, 10)];
     });
   });
 
-  if (duckStartBtn) {
-    duckStartBtn.addEventListener('click', () => {
-      if (duckRunning) {
-        clearInterval(duckTimerId);
-        duckRunning = false;
-        duckStartBtn.textContent = 'Resume Drill';
-        return;
-      }
-      if (duckRemaining <= 0) duckRemaining = 60;
-      duckRunning = true;
-      duckStartBtn.textContent = 'Pause Drill';
-      duckTimerId = setInterval(() => {
-        duckRemaining--;
-        updateDuckUI();
-        if (duckRemaining <= 0) {
-          clearInterval(duckTimerId);
-          duckRunning = false;
-          duckStartBtn.textContent = 'Run Again';
-        }
-      }, 1000);
+  document.querySelectorAll('[data-duck-duration]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      duckDuration = parseInt(btn.dataset.duckDuration, 10) === 60 ? 60 : 30;
+      document.querySelectorAll('[data-duck-duration]').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      resetDuckTimer();
     });
-  }
+  });
 
-  if (duckResetBtn) {
-    duckResetBtn.addEventListener('click', () => {
+  duckStartBtn?.addEventListener('click', () => {
+    if (duckRunning) {
       clearInterval(duckTimerId);
       duckRunning = false;
-      duckRemaining = 60;
-      stumbles = 0;
-      if (duckStartBtn) duckStartBtn.textContent = 'Start 60s Drill';
-      if (duckStumbleCountEl) duckStumbleCountEl.textContent = '0';
-      if (duckLog) duckLog.innerHTML = '';
+      duckStartBtn.textContent = 'Resume Drill';
+      return;
+    }
+    if (duckRemaining <= 0) duckRemaining = duckDuration;
+    duckRunning = true;
+    duckStartBtn.textContent = 'Pause Drill';
+    duckStumbleBtn?.focus({ preventScroll: true });
+    markLabTried('fw-duck');
+    duckTimerId = setInterval(() => {
+      duckRemaining--;
       updateDuckUI();
-    });
-  }
+      if (duckRemaining <= 0) {
+        clearInterval(duckTimerId);
+        duckRunning = false;
+        duckStartBtn.textContent = 'Run Again';
+      }
+    }, 1000);
+  });
 
-  if (duckStumbleBtn) {
-    duckStumbleBtn.addEventListener('click', () => {
-      stumbles++;
-      if (duckStumbleCountEl) duckStumbleCountEl.textContent = String(stumbles);
-      const sec = 60 - duckRemaining;
-      const tag = document.createElement('span');
-      tag.className = 'stumble-tag';
-      tag.textContent = `Gap @ ${sec}s`;
-      duckLog.appendChild(tag);
-    });
-  }
+  duckResetBtn?.addEventListener('click', resetDuckTimer);
+  duckStumbleBtn?.addEventListener('click', recordDuckStumble);
 
-  // 05. Warehouse to Shelf Active Vocabulary Trainer
+  // Spacebar marks a stumble while the Rubber Duck timer is actively running
+  document.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space' || !duckRunning) return;
+    if (pathDrawer && !pathDrawer.hidden) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'A' || document.activeElement?.isContentEditable) {
+      return;
+    }
+    e.preventDefault();
+    recordDuckStumble();
+  });
+
+  updateDuckUI();
+
+  // 05. Warehouse to Shelf Active Vocabulary Trainer (Hydrates static chips)
   const shelfWords = [
     {
       word: 'Bottleneck',
@@ -1406,20 +1892,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const promotedSet = new Set();
 
   if (wordGrid) {
-    wordGrid.innerHTML = shelfWords.map((item, i) => `
-      <button class="word-chip" data-word-idx="${i}" id="word-chip-${i}">
-        <span class="word-chip-title">${item.word}</span>
-        <span class="word-chip-state">In Warehouse</span>
-      </button>
-    `).join('');
-
     wordGrid.querySelectorAll('.word-chip').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.dataset.wordIdx, 10);
         const item = shelfWords[idx];
+        if (!item) return;
         promotedSet.add(idx);
         btn.classList.add('promoted');
-        btn.querySelector('.word-chip-state').textContent = 'On Your Shelf ✓';
+        const st = btn.querySelector('.word-chip-state');
+        if (st) st.textContent = 'On Your Shelf ✓';
 
         document.getElementById('wd-title').textContent = item.word;
         document.getElementById('wd-def').textContent = item.def;
@@ -1430,12 +1911,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const count = promotedSet.size;
         document.getElementById('shelf-progress-label').textContent = `${count} / ${shelfWords.length} Promoted`;
         document.getElementById('shelf-prop-active').style.width = `${18 + count * 11}%`;
+        markLabTried('fw-shelf');
       });
     });
   }
 
   /* ------------------------------------------------------------------------
-     7. Chapter 05: Executive Self-Diagnostic & 7-Day Protocol
+     8. Chapter 05: Diagnostic (Persisted Result + State-Aware Finale CTA)
      ------------------------------------------------------------------------ */
   const diagQuestions = [
     {
@@ -1464,49 +1946,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-  const trapProtocols = {
-    trap1: {
-      name: 'Trap 01 · Starting Before You Know Your Point',
-      summary: 'Your mind races ahead of your mouth, pushing you into public discovery mode. Build a 3-second pause before every answer so your destination comes first.',
-      days: [
-        ['Day 1–2', 'The One-Sentence Rule', 'Before two key meetings, write your opening claim in ≤ 22 words (Didion drill).'],
-        ['Day 3–4', 'Minto First Sentence', 'Deliver your recommendation first; offer supporting evidence only after pausing.'],
-        ['Day 5–6', 'Cut the Warm-Up', 'Delete the first paragraph of three draft emails before hitting send.'],
-        ['Day 7', 'Live Audit', 'Record a 60-second voice memo answering a tough question—check when your claim appears.']
-      ]
-    },
-    trap2: {
-      name: 'Trap 02 · Trying to Sound Smart',
-      summary: 'Under pressure you armor your ideas in heavy, abstract vocabulary—accidentally triggering Oppenheimer’s fluency penalty. Trade syllables for clarity.',
-      days: [
-        ['Day 1–2', 'Plain-Verb Swap', 'Replace five nominalizations (“make an assessment”) with crisp verbs (“assess”).'],
-        ['Day 3–4', '12-Year-Old Duck Drill', 'Explain one work concept aloud using zero acronyms or buzzwords.'],
-        ['Day 5–6', 'Shelf Promotion', 'Promote 2 concrete precision words (e.g., Bottleneck, Tradeoff) into real meetings.'],
-        ['Day 7', 'Oppenheimer Edit', 'Rewrite one slide or memo at Tier 1 plain clarity and measure reader reaction.']
-      ]
-    },
-    trap3: {
-      name: 'Trap 03 · Assuming They Can See Your Web',
-      summary: 'Newton’s Curse of Knowledge hits you hardest: because your mental symphony feels vivid, you forget listeners hear only isolated taps. Build explicit bridges.',
-      days: [
-        ['Day 1–2', 'Name the Shape', 'Open complex explanations with a count: “Two things matter here. First… Second…”'],
-        ['Day 3–4', 'Zero “You Have to See It”', 'Catch any vague reaction phrase and insert one concrete scene or example instead.'],
-        ['Day 5–6', 'Rubber Duck Gap Hunt', 'Run the 60s timer aloud and flag every spot where you say “basically” or “you know.”'],
-        ['Day 7', 'Listener Mirror', 'Ask one trusted peer after a pitch: “In one sentence, what did you hear?”']
-      ]
-    }
-  };
-
   let diagStep = 0;
   let diagScores = { trap1: 0, trap2: 0, trap3: 0 };
   const diagStage = document.getElementById('diag-stage');
 
   function updateDiagDots() {
+    const doneAll = Boolean(state.diagResult) || diagStep >= diagQuestions.length;
     [0, 1, 2].forEach(i => {
       const dot = document.getElementById(`diag-dot-${i}`);
       if (!dot) return;
       dot.className = 'diag-dot';
-      if (i < diagStep) dot.classList.add('done');
+      if (doneAll || i < diagStep) dot.classList.add('done');
       else if (i === diagStep) dot.classList.add('current');
     });
   }
@@ -1514,34 +1964,13 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderDiagnostic() {
     if (!diagStage) return;
     updateDiagDots();
-    if (diagStep < diagQuestions.length) {
-      const curr = diagQuestions[diagStep];
-      diagStage.innerHTML = `
-        <div class="mono-label" style="color:var(--accent-brass);margin-bottom:8px;">Scenario ${diagStep + 1} of ${diagQuestions.length}</div>
-        <h3 class="diag-question">${curr.q}</h3>
-        <div class="diag-options">
-          ${curr.options.map((opt, idx) => `
-            <button class="diag-option" data-diag-trap="${opt.trap}" id="diag-opt-${idx}">
-              <strong>${opt.title}</strong>
-              <span>${opt.desc}</span>
-            </button>
-          `).join('')}
-        </div>
-      `;
-      diagStage.querySelectorAll('.diag-option').forEach(btn => {
-        btn.addEventListener('click', () => {
-          diagScores[btn.dataset.diagTrap]++;
-          diagStep++;
-          renderDiagnostic();
-        });
-      });
-    } else {
-      const winner = Object.entries(diagScores).sort((a, b) => b[1] - a[1])[0][0];
-      const res = trapProtocols[winner];
+
+    if (state.diagResult && trapProtocols[state.diagResult.trap]) {
+      const res = trapProtocols[state.diagResult.trap];
       diagStage.innerHTML = `
         <div class="mono-label" style="color:var(--accent-forest);margin-bottom:8px;">Your Dominant Pattern</div>
         <h3 class="diag-question">${res.name}</h3>
-        <p style="color:var(--ink-secondary);max-width:650px;font-size:15.5px;">${res.summary}</p>
+        <p style="color:var(--ink-secondary);max-width:640px;font-size:15.5px;">${res.summary}</p>
         <div class="protocol-grid">
           ${res.days.map(([day, title, body]) => `
             <div class="protocol-day">
@@ -1552,60 +1981,72 @@ document.addEventListener('DOMContentLoaded', () => {
           `).join('')}
         </div>
         <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;">
-          <button class="btn btn-primary" id="diag-retake-btn">Retake Diagnostic</button>
+          <button type="button" class="btn btn-primary" id="diag-retake-btn">Retake Diagnostic</button>
           <a href="#frameworks" class="btn btn-secondary">Practice the 5 Frameworks</a>
         </div>
       `;
       document.getElementById('diag-retake-btn')?.addEventListener('click', () => {
         diagStep = 0;
         diagScores = { trap1: 0, trap2: 0, trap3: 0 };
+        state.diagResult = null;
+        saveState();
+        updatePathBadgesUI();
+        renderDiagnostic();
+        if (pathDrawer && !pathDrawer.hidden) renderPathDrawer();
+      });
+      return;
+    }
+
+    const curr = diagQuestions[diagStep];
+    diagStage.innerHTML = `
+      <div class="mono-label" style="color:var(--accent-brass);margin-bottom:8px;">Scenario ${diagStep + 1} of ${diagQuestions.length}</div>
+      <h3 class="diag-question">${curr.q}</h3>
+      <div class="diag-options">
+        ${curr.options.map((opt, idx) => `
+          <button type="button" class="diag-option" data-diag-trap="${opt.trap}" id="diag-opt-${idx}">
+            <strong>${opt.title}</strong>
+            <span>${opt.desc}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    diagStage.querySelectorAll('.diag-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        diagScores[btn.dataset.diagTrap]++;
+        diagStep++;
+        if (diagStep >= diagQuestions.length) {
+          const winner = Object.entries(diagScores).sort((a, b) => b[1] - a[1])[0][0];
+          state.diagResult = { trap: winner, scores: { ...diagScores } };
+          saveState();
+          updatePathBadgesUI();
+          if (pathDrawer && !pathDrawer.hidden) renderPathDrawer();
+        }
         renderDiagnostic();
       });
-    }
+    });
   }
-  renderDiagnostic();
 
   /* ------------------------------------------------------------------------
-     8. Chapter 06: Filterable 13-Citation Research Index
+     9. Chapter 06: Research Index Filter (Hydrates Static Cards)
      ------------------------------------------------------------------------ */
-  const researchData = [
-    { cat: 'mind',  tag: 'Speech & Mind',   year: '2014', title: 'Steven Pinker', src: 'The Sense of Style', insight: 'Models communication as encoding a simultaneous web of thoughts into a linear string of words via a syntactic tree.' },
-    { cat: 'mind',  tag: 'Speech & Mind',   year: '1989', title: 'Willem Levelt', src: 'Speaking: From Intention to Articulation', insight: 'Documents fluent speech running at 2–3 words per second while coordinating meaning, grammar, and sound concurrently.' },
-    { cat: 'mind',  tag: 'Speech & Mind',   year: '2016', title: 'Marc Brysbaert et al.', src: 'Frontiers in Psychology — “How Many Words Do We Know?”', insight: 'Estimates the average twenty-year-old native speaker recognizes roughly 42,000 lemmas—far more than they actively deploy.' },
-    { cat: 'mind',  tag: 'Speech & Mind',   year: '1966', title: 'Roger Brown & David McNeill', src: 'Harvard University — Tip-of-the-Tongue', insight: 'Shows speakers often retain meaning, first letter, and syllable structure even when the phonological link stalls.' },
-    { cat: 'mind',  tag: 'Speech & Mind',   year: '1991', title: 'Deborah Burke et al.', src: 'Journal of Memory and Language', insight: 'Finds tip-of-the-tongue failures disproportionately strike infrequent or recently unused vocabulary.' },
-    { cat: 'traps', tag: 'Traps & Biases',  year: '1990', title: 'Elizabeth Newton', src: 'Stanford University — Tappers & Listeners', insight: 'Exposes the curse of knowledge: tappers predicted 50% accuracy, while listeners guessed only 3 of 120 songs (2.5%).' },
-    { cat: 'traps', tag: 'Traps & Biases',  year: '2002', title: 'Herbert Clark & Jean Fox Tree', src: 'Cognition — “Using uh and um in spontaneous speaking”', insight: 'Reframes “uh” and “um” as communicative signals indicating brief versus extended speech-planning delays.' },
-    { cat: 'traps', tag: 'Traps & Biases',  year: '2006', title: 'Daniel Oppenheimer', src: 'Applied Cognitive Psychology (Ig Nobel Prize)', insight: 'Demonstrates that needless complexity (“erudite vernacular”) lowers processing fluency and perceived author intelligence.' },
-    { cat: 'craft', tag: 'Clear Frameworks',year: '1987', title: 'Barbara Minto', src: 'The Minto Pyramid Principle', insight: 'Advocates leading with the governing conclusion first, then supporting it with grouped reasons and evidence.' },
-    { cat: 'craft', tag: 'Clear Frameworks',year: '1999', title: 'Andrew Hunt & David Thomas', src: 'The Pragmatic Programmer', insight: 'Popularizes rubber duck debugging—explaining logic line by line aloud to surface hidden assumptions.' },
-    { cat: 'craft', tag: 'Clear Frameworks',year: '1994', title: 'Michelene Chi et al.', src: 'Cognitive Science — Self-Explanation Effect', insight: 'Proves explaining concepts to oneself aloud yields deeper comprehension and exposes missing mental links.' },
-    { cat: 'craft', tag: 'Clear Frameworks',year: '1976', title: 'Joan Didion', src: '“Why I Write”', insight: 'Captures writing as an instrument for discovering what one actually thinks before presenting it to others.' },
-    { cat: 'craft', tag: 'Clear Frameworks',year: '1921', title: 'Ludwig Wittgenstein', src: 'Tractatus Logico-Philosophicus', insight: 'Closes with the enduring axiom: “The limits of my language mean the limits of my world.”' }
-  ];
-
   const researchGrid = document.getElementById('research-grid');
   if (researchGrid) {
-    researchGrid.innerHTML = researchData.map(r => `
-      <article class="research-item" data-res-cat="${r.cat}">
-        <div class="research-meta">
-          <span class="research-tag">${r.tag}</span>
-          <span class="mono-label tabular">${r.year}</span>
-        </div>
-        <h4>${r.title}</h4>
-        <div class="research-source">${r.src}</div>
-        <p>${r.insight}</p>
-      </article>
-    `).join('');
-
     document.querySelectorAll('[data-res-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
         const f = btn.dataset.resFilter;
-        document.querySelectorAll('[data-res-filter]').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-res-filter]').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
         researchGrid.querySelectorAll('.research-item').forEach(card => {
           card.classList.toggle('hidden', f !== 'all' && card.dataset.resCat !== f);
         });
       });
     });
   }
+
+  // Initial hydration
+  syncPersonalizedUI();
+  renderDiagnostic();
 });
