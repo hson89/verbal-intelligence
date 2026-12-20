@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERBA — The Architecture of Verbal Intelligence</title>
+  <meta name="description" content="An interactive executive curriculum teaching verbal intelligence, clear articulation, and cognitive rhetoric—grounded in the research of Pinker, Levelt, Newton, Oppenheimer, Minto, and Didion." />
+  <meta property="og:title" content="VERBA — The Architecture of Verbal Intelligence" />
+  <meta property="og:description" content="Your thoughts were never the problem. The route out was—and routes can be built." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231C3F35'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23F9F7F2'%3EV%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Reading Progress Hairline -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="reading-progress"></div>
+  </div>
+
+  <!-- Sticky Glassmorphic Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="VERBA Home">
+        <span class="brand-mark">VERBA</span>
+        <span class="brand-sub">Institute of Verbal Intelligence</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#science">The Science</a></li>
+          <li><a href="#curse">Curse of Knowledge</a></li>
+          <li><a href="#traps">3 Traps</a></li>
+          <li><a href="#frameworks">5 Frameworks</a></li>
+          <li><a href="#diagnostic">Diagnostic</a></li>
+          <li><a href="#research">Research</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#diagnostic" class="btn btn-primary btn-sm nav-cta-desktop" id="nav-cta">Find Your Trap</a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+    <ul>
+      <li><a href="#science">01 · The Science</a></li>
+      <li><a href="#curse">02 · Curse of Knowledge</a></li>
+      <li><a href="#traps">03 · The Three Traps</a></li>
+      <li><a href="#frameworks">04 · Five Frameworks</a></li>
+      <li><a href="#diagnostic">05 · Self-Diagnostic</a></li>
+      <li><a href="#research">06 · Primary Research</a></li>
+    </ul>
+    <a href="#diagnostic" class="btn btn-primary" style="width:100%;">Take the 3-Trap Diagnostic</a>
+  </div>
+
+  <main>
+    <!-- ======================== HERO ======================== -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="kicker">Cognitive Rhetoric · Executive Curriculum</div>
+            <h1>Your thoughts were never the problem. <em class="accent">The route out was.</em></h1>
+            <p class="lead">
+              Why do sharp, well-read thinkers still freeze mid-sentence—or end up saying <em>&ldquo;you kind of have to see it&rdquo;</em>? Verbal intelligence has surprisingly little to do with IQ or vocabulary size. It is the trainable craft of translating a multidimensional mind into a single line another person can follow.
+            </p>
+            <div class="hero-ctas">
+              <a href="#science" class="btn btn-primary" id="hero-cta-primary">Explore the Architecture</a>
+              <a href="#diagnostic" class="btn btn-secondary" id="hero-cta-secondary">Take the 3-Trap Diagnostic</a>
+            </div>
+            <div class="hero-provenance">
+              <span>Interactive edition adapted from</span>
+              <a href="https://youtu.be/fALWgsuAIf0" target="_blank" rel="noopener noreferrer">Psych Doodle&rsquo;s <em>Psychology of Verbal Intelligence</em></a>
+            </div>
+          </div>
+
+          <figure class="hero-figure reveal">
+            <div class="hero-figure-img">
+              <img src="assets/hero_web_to_string.jpg" alt="Editorial illustration of a multidimensional web of thought nodes passing through a geometric prism to become a single woven golden string" width="1024" height="768" />
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Fig. 01 · Translation</strong>
+              <span>From simultaneous thought-web to linear spoken string</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Empirical Metrics Strip -->
+        <div class="metrics-band reveal" id="metrics-band">
+          <div class="metric-item">
+            <div class="metric-value tabular" data-count="42000" data-suffix="">42,000</div>
+            <div class="metric-label">Words known by the average twenty-year-old native speaker</div>
+            <div class="metric-cite">Brysbaert et al. · 2016</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value tabular">2–3 <span style="font-size:0.55em;color:var(--ink-muted);">/ sec</span></div>
+            <div class="metric-label">Words spoken fluently while planning meaning, grammar, and sound live</div>
+            <div class="metric-cite">Willem Levelt · 1989</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value tabular" data-count="2.5" data-decimals="1" data-suffix="%">2.5%</div>
+            <div class="metric-label">Listeners who guessed a song tapped without melody (3 of 120)</div>
+            <div class="metric-cite">Elizabeth Newton · 1990</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value tabular" data-count="5" data-suffix=" Routes">5 Routes</div>
+            <div class="metric-label">Evidence-backed frameworks to turn fuzzy thought into crisp speech</div>
+            <div class="metric-cite">Executive Protocol</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 01: THE SCIENCE ======================== -->
+    <section class="section section-tint" id="science">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="kicker">Chapter 01 · The Hidden Bottleneck</div>
+          <h2>Why a brilliant web breaks on a single wire</h2>
+          <p class="lead">
+            Inside your mind, ideas exist all at once—memories, feelings, analogies, and caveats linked in every direction. Yet speech is brutally sequential: only one word may exit your mouth at a time. That compression is where articulation fails.
+          </p>
+        </div>
+
+        <!-- Interactive 1A: Pinker's Web -> Tree -> String -->
+        <article class="studio-card reveal" id="pinker-visualizer">
+          <div class="studio-head">
+            <div>
+              <div class="mono-label" style="color:var(--accent-forest);margin-bottom:6px;">Steven Pinker (2014) · The Sense of Style</div>
+              <h3>The Web, the Tree, and the String</h3>
+              <p>Switch modes or run the full translation to watch a tangled web of impressions about a film reorganize into syntax—and finally into one effortless sentence.</p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Pinker Translation Stage">
+              <button class="seg-btn active" role="tab" aria-selected="true" data-pinker-mode="web" id="pinker-btn-web">01. The Web</button>
+              <button class="seg-btn" role="tab" aria-selected="false" data-pinker-mode="tree" id="pinker-btn-tree">02. The Tree</button>
+              <button class="seg-btn" role="tab" aria-selected="false" data-pinker-mode="string" id="pinker-btn-string">03. The String</button>
+            </div>
+          </div>
+
+          <div class="pinker-stage">
+            <svg id="pinker-svg" class="pinker-svg" viewBox="0 0 760 320" role="img" aria-label="Interactive diagram transforming a web of thought nodes into a tree of syntax and a string of spoken words">
+              <defs>
+                <marker id="arrow-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#B57C2A"></path>
+                </marker>
+              </defs>
+              <!-- Edges populated & animated by JS -->
+              <g id="pinker-edges"></g>
+              <!-- Nodes populated & animated by JS -->
+              <g id="pinker-nodes"></g>
+              <!-- Stage label watermark inside diagram -->
+              <text id="pinker-stage-label" x="28" y="34" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4" fill="#767165">STAGE 01 · SIMULTANEOUS ASSOCIATIONS (NON-LINEAR)</text>
+            </svg>
+          </div>
+
+          <div class="pinker-footer">
+            <div class="pinker-readout">
+              <span class="mono-label" id="pinker-readout-title">What happens inside your head</span>
+              <p id="pinker-readout-text">Every detail fires simultaneously: the father, the ending, your own memories, the mood. There is no &ldquo;first&rdquo; or &ldquo;last&rdquo;—until you force one.</p>
+            </div>
+            <button class="btn btn-primary" id="pinker-animate-btn">Animate Full Translation</button>
+          </div>
+        </article>
+
+        <!-- Interactive 1B: Levelt's Speech Pipeline -->
+        <article class="studio-card reveal" id="levelt-pipeline">
+          <div class="studio-head">
+            <div>
+              <div class="mono-label" style="color:var(--accent-brass);margin-bottom:6px;">Willem Levelt (1989) · Speaking: From Intention to Articulation</div>
+              <h3>The Real-Time Bandwidth Constraint</h3>
+              <p>Fluent speech runs at 2–3 words every second while three systems execute simultaneously. Toggle overload mode to see how missing structure triggers tip-of-the-tongue stalls and delay signals.</p>
+            </div>
+            <div class="pipeline-controls">
+              <button class="btn btn-secondary btn-sm" id="pipeline-toggle-btn">Pause Stream</button>
+              <button class="toggle-chip" id="pipeline-overload-btn" aria-pressed="false">
+                <span aria-hidden="true">&#9888;</span> Simulate Overload (No Route)
+              </button>
+            </div>
+          </div>
+
+          <div class="pipeline-lanes">
+            <div class="pipeline-lane">
+              <div>
+                <div class="lane-title">1. Conceptual Meaning</div>
+                <div class="lane-sub">Choosing what to say next</div>
+              </div>
+              <div class="lane-track"><div class="lane-fill" id="lane-meaning"></div></div>
+              <div class="lane-status" id="status-meaning">Ready</div>
+            </div>
+            <div class="pipeline-lane">
+              <div>
+                <div class="lane-title">2. Grammatical Syntax</div>
+                <div class="lane-sub">Building the phrase tree</div>
+              </div>
+              <div class="lane-track"><div class="lane-fill brass" id="lane-syntax"></div></div>
+              <div class="lane-status" id="status-syntax">Ready</div>
+            </div>
+            <div class="pipeline-lane">
+              <div>
+                <div class="lane-title">3. Phonological Sound</div>
+                <div class="lane-sub">Retrieving exact word sounds</div>
+              </div>
+              <div class="lane-track"><div class="lane-fill" id="lane-sound"></div></div>
+              <div class="lane-status" id="status-sound">Ready</div>
+            </div>
+          </div>
+
+          <div class="speech-stream" aria-live="polite">
+            <div class="stream-words" id="stream-words">Initializing real-time speech stream&hellip;</div>
+            <div class="stream-meta" id="stream-meta">2.5 words / sec · Clear route</div>
+          </div>
+
+          <div class="micro-notes-grid">
+            <div class="micro-note">
+              <strong>Tip-of-the-Tongue (1966)</strong>
+              <p>Brown &amp; McNeill showed you often retain a word&rsquo;s meaning, first letter, and syllable count—even when the sound link temporarily fails.</p>
+            </div>
+            <div class="micro-note">
+              <strong>Low-Frequency Friction (1991)</strong>
+              <p>Deborah Burke et al. found retrieval stalls disproportionately strike rare or recently unused words—even words you fully recognize.</p>
+            </div>
+            <div class="micro-note">
+              <strong>&ldquo;Uh&rdquo; vs. &ldquo;Um&rdquo; Are Signals (2002)</strong>
+              <p>Clark &amp; Fox Tree discovered <em>&ldquo;uh&rdquo;</em> marks a brief pause and <em>&ldquo;um&rdquo;</em> a longer one—active status pings telling listeners you&rsquo;re still buffering.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 02: CURSE OF KNOWLEDGE ======================== -->
+    <section class="section" id="curse">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="kicker">Chapter 02 · The Illusion of Transparency</div>
+          <h2>The Curse of Knowledge: Why you hear music while they hear taps</h2>
+          <p class="lead">
+            In 1990 at Stanford, Elizabeth Newton paired volunteers as <em>Tappers</em> and <em>Listeners</em>. Tappers knocked out famous songs on a table while imagining a full orchestra in their heads. They predicted listeners would guess half the songs correctly. Listeners guessed <strong>3 out of 120</strong>.
+          </p>
+        </div>
+
+        <div class="curse-layout">
+          <figure class="editorial-banner-figure reveal">
+            <img src="assets/curse_of_knowledge.jpg" alt="Minimalist editorial illustration of two profiles: the left mind filled with golden harmonic rings, while only sparse charcoal dots reach the right listener" width="1280" height="720" />
+            <figcaption class="figure-caption">
+              <strong>Fig. 02 · Asymmetric Context</strong>
+              <span>Elizabeth Newton (1990) · Tappers hear the symphony; listeners receive isolated taps</span>
+            </figcaption>
+          </figure>
+
+          <article class="studio-card reveal" id="tapper-simulator">
+            <div class="studio-head">
+              <div>
+                <div class="mono-label" style="color:var(--accent-brass);margin-bottom:6px;">Interactive Stanford Lab · 1990</div>
+                <h3>Experience Both Sides of the Table</h3>
+                <p>Toggle perspective to see—and optionally hear—the gap between what plays inside a speaker&rsquo;s head and what actually reaches the room.</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                <div class="segmented" role="tablist" aria-label="Perspective Toggle">
+                  <button class="seg-btn active" role="tab" aria-selected="true" data-tap-mode="listener" id="tap-mode-listener">What the Listener Hears</button>
+                  <button class="seg-btn" role="tab" aria-selected="false" data-tap-mode="tapper" id="tap-mode-tapper">Inside the Tapper&rsquo;s Mind</button>
+                </div>
+                <button class="btn btn-brass btn-sm" id="tap-audio-btn">Play Rhythm Audio</button>
+              </div>
+            </div>
+
+            <div class="tapper-stage">
+              <div class="tapper-meta-row">
+                <span class="mono-label" id="tap-perspective-label">Listener view · Sparse flat rhythm only</span>
+                <span class="mono-label" id="tap-song-hint" style="color:var(--accent-forest);">Hidden melody (try guessing below)</span>
+              </div>
+              <div class="tapper-bars" id="tapper-bars" aria-label="Visual rhythm waveform">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="tapper-quiz-grid">
+              <div>
+                <h4>Can you guess the tapped song?</h4>
+                <p style="font-size:14px;color:var(--ink-secondary);margin-top:4px;">Press <strong>Play Rhythm Audio</strong> in Listener mode, then pick which melody matches those dry taps.</p>
+                <div class="quiz-choices" id="tap-quiz-choices">
+                  <button class="quiz-choice" data-answer="wrong" id="tap-choice-0"><span>A. Twinkle, Twinkle, Little Star</span><span>&rarr;</span></button>
+                  <button class="quiz-choice" data-answer="correct" id="tap-choice-1"><span>B. Happy Birthday</span><span>&rarr;</span></button>
+                  <button class="quiz-choice" data-answer="wrong" id="tap-choice-2"><span>C. Jingle Bells</span><span>&rarr;</span></button>
+                </div>
+                <p id="tap-quiz-feedback" style="margin-top:12px;font-size:14px;font-weight:500;color:var(--ink-secondary);min-height:1.5em;"></p>
+              </div>
+
+              <div class="stanford-results">
+                <div class="mono-label" style="color:var(--ink-primary);">Stanford Experiment Outcomes (N = 120 Songs)</div>
+                <p style="font-size:13.5px;color:var(--ink-secondary);margin-top:6px;">Once you know the melody, it is nearly impossible to un-hear it—the exact cognitive trap behind confusing emails, briefings, and pitches.</p>
+                <div class="result-row">
+                  <div class="result-row-head">
+                    <span>Tapper Prediction</span>
+                    <span class="tabular" style="font-weight:600;color:var(--accent-brass);">50.0% (60 / 120)</span>
+                  </div>
+                  <div class="result-track"><div class="result-bar brass" id="stanford-pred-bar"></div></div>
+                </div>
+                <div class="result-row">
+                  <div class="result-row-head">
+                    <span>Listener Reality</span>
+                    <span class="tabular" style="font-weight:600;color:var(--accent-terracotta);">2.5% (3 / 120)</span>
+                  </div>
+                  <div class="result-track"><div class="result-bar terracotta" id="stanford-real-bar"></div></div>
+                </div>
+                <div style="margin-top:14px;font-size:12.5px;color:var(--ink-muted);">
+                  Gap factor: <strong>20&times; overestimation</strong> of listener clarity.
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 03: THE THREE TRAPS ======================== -->
+    <section class="section section-tint" id="traps">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="kicker">Chapter 03 · Diagnosis Before Technique</div>
+          <h2>The three traps that make smart people sound confused</h2>
+          <p class="lead">
+            Most articulation mistakes are not failures of intellect. They are predictable routing habits you trigger under social pressure. Inspect each trap below to see the exact mechanism—and how to reverse it.
+          </p>
+        </div>
+
+        <figure class="editorial-banner-figure reveal" style="margin-bottom:28px;">
+          <img src="assets/three_traps_editorial.jpg" alt="Editorial architectural illustration of tangled charcoal threads straightening into three parallel burnished brass lines through a classical stone archway" width="1280" height="720" />
+          <figcaption class="figure-caption">
+            <strong>Fig. 03 · Signal Discipline</strong>
+            <span>Untangling three recurring speech habits into straight, parallel clarity</span>
+          </figcaption>
+        </figure>
+
+        <!-- Interactive Trap Tabs -->
+        <div class="traps-tabs reveal" role="tablist" aria-label="Three Articulation Traps">
+          <button class="trap-tab active" role="tab" aria-selected="true" data-trap="trap1" id="tab-trap1">
+            <span class="mono-label">Trap 01</span>
+            <div class="trap-tab-title">Starting Before You Know Your Point</div>
+          </button>
+          <button class="trap-tab" role="tab" aria-selected="false" data-trap="trap2" id="tab-trap2">
+            <span class="mono-label">Trap 02</span>
+            <div class="trap-tab-title">Trying to Sound Smart</div>
+          </button>
+          <button class="trap-tab" role="tab" aria-selected="false" data-trap="trap3" id="tab-trap3">
+            <span class="mono-label">Trap 03</span>
+            <div class="trap-tab-title">Assuming They Can See Your Web</div>
+          </button>
+        </div>
+
+        <div class="studio-card reveal">
+          <!-- Trap 01 Panel -->
+          <div class="trap-panel active" id="panel-trap1" role="tabpanel" aria-labelledby="tab-trap1">
+            <div class="mono-label" style="color:var(--accent-terracotta);margin-bottom:6px;">Thinking Out Loud in Public</div>
+            <h3>Discovery mode feels honest—but forces listeners to edit you live</h3>
+            <p style="color:var(--ink-secondary);margin-top:8px;max-width:680px;">
+              When you begin speaking before you have chosen your conclusion, you outsource your cognitive filtering to your audience. They must hold every tangent, false start, and qualifier in working memory while hoping a point arrives at the end.
+            </p>
+            <div class="compare-grid">
+              <div class="compare-col bad">
+                <span class="mono-label">Discovery-Mode Ramble</span>
+                <p class="compare-quote">&ldquo;So I was looking at the Q3 numbers, and actually before that I talked to Maya about the onboarding flow—which reminds me, we changed the copy in June—anyway, retention dipped a bit, maybe because of seasonality or maybe step two, so I think we should&hellip; well, we might want to rethink that screen.&rdquo;</p>
+                <p class="compare-note"><strong>Listener cost:</strong> 5 open loops, buried conclusion, eroded executive presence.</p>
+              </div>
+              <div class="compare-col good">
+                <span class="mono-label">Destination-First Route</span>
+                <p class="compare-quote">&ldquo;We should redesign onboarding step two this sprint. That single screen is driving half our Q3 drop-off—confirmed by Maya&rsquo;s cohort data, not seasonality. Let me walk through the two numbers that convinced me.&rdquo;</p>
+                <p class="compare-note"><strong>Listener win:</strong> Clear claim in 9 words. Every following sentence attaches cleanly to a hook.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trap 02 Panel: Oppenheimer Slider -->
+          <div class="trap-panel" id="panel-trap2" role="tabpanel" aria-labelledby="tab-trap2">
+            <div class="mono-label" style="color:var(--accent-brass);margin-bottom:6px;">Daniel Oppenheimer (2006) · Ig Nobel Prize in Literature</div>
+            <h3>Erudite Vernacular Backfires</h3>
+            <p style="color:var(--ink-secondary);margin-top:8px;max-width:720px;">
+              In <em>&ldquo;Consequences of Erudite Vernacular Utilized Irrespective of Necessity,&rdquo;</em> Princeton psychologist Daniel Oppenheimer tested replacing ordinary words with thesaurus synonyms. Far from impressing readers, needlessly complex phrasing lowered processing fluency—and made the author look <strong>less intelligent</strong>.
+            </p>
+
+            <div class="slider-wrap">
+              <div class="slider-labels">
+                <span>1 · Plain &amp; Precise</span>
+                <span>3 · Corporate Inflation</span>
+                <span>5 · Erudite Vernacular</span>
+              </div>
+              <input type="range" min="1" max="5" step="1" value="1" class="editorial-slider" id="oppenheimer-slider" aria-label="Vocabulary Complexity Level" />
+            </div>
+
+            <div class="oppenheimer-output">
+              <div class="mono-label" id="opp-tier-label" style="color:var(--accent-forest);">Tier 1 of 5 · Classic Clarity</div>
+              <p class="oppenheimer-sentence" id="opp-sentence">&ldquo;Our onboarding loses half of new users on step two.&rdquo;</p>
+              <p style="font-size:13.5px;color:var(--ink-secondary);" id="opp-verdict">Effortless mental image. The listener focuses 100% on the decision rather than decoding your sentence.</p>
+            </div>
+
+            <div class="meter-grid">
+              <div class="meter-box">
+                <div class="meter-head">
+                  <span class="mono-label" style="color:var(--ink-primary);">Cognitive Fluency</span>
+                  <span class="meter-value" id="opp-fluency-val" style="color:var(--accent-forest);">96%</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="opp-fluency-bar" style="width:96%;background:var(--accent-forest);"></div></div>
+              </div>
+              <div class="meter-box">
+                <div class="meter-head">
+                  <span class="mono-label" style="color:var(--ink-primary);">Perceived Intelligence</span>
+                  <span class="meter-value" id="opp-intel-val" style="color:var(--accent-forest);">92%</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="opp-intel-bar" style="width:92%;background:var(--accent-forest);"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trap 03 Panel -->
+          <div class="trap-panel" id="panel-trap3" role="tabpanel" aria-labelledby="tab-trap3">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;">
+              <div>
+                <div class="mono-label" style="color:var(--accent-terracotta);margin-bottom:6px;">Invisible Context Bridges</div>
+                <h3>Skipping the links only you can see</h3>
+                <p style="color:var(--ink-secondary);margin-top:8px;max-width:650px;">
+                  Because your internal web already links premise, memory, and emotion, you drop the connecting bridges aloud. When the listener looks blank, you surrender with <em>&ldquo;you kind of have to see it.&rdquo;</em>
+                </p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="toggle-context-btn">Reveal Context Bridges</button>
+            </div>
+
+            <div class="context-passage" id="context-passage">
+              &ldquo;So I watched this movie last night—<span class="ctx-gap">it was honestly really heavy, the ending hit hard</span><span class="ctx-bridge">it&rsquo;s about a man who spends his whole life trying to impress his father</span>—and then there&rsquo;s that scene near the end where <span class="ctx-gap">he finally does the thing, and it just ruins you</span><span class="ctx-bridge">after thirty years of chasing approval, he realizes his father kept every letter he ever wrote</span>. Anyway, <span class="ctx-gap">you kind of have to see it.</span><span class="ctx-bridge">that ending made me think about my own dad—that&rsquo;s why it stayed with me.&rdquo;</span>
+            </div>
+
+            <p style="margin-top:14px;font-size:13.5px;color:var(--ink-secondary);" id="context-caption">
+              Highlighted in <span style="color:var(--accent-terracotta);font-weight:600;">terracotta</span> are invisible assumptions—feelings referencing scenes the listener has never seen. Toggle above to insert the missing bridges.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 04: FIVE FRAMEWORKS ======================== -->
+    <section class="section" id="frameworks">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="kicker">Chapter 04 · The Route-Building Curriculum</div>
+          <h2>Five practical frameworks to speak with quiet authority</h2>
+          <p class="lead">
+            Every framework below targets a specific stage of Pinker&rsquo;s translation pipeline—from discovering what you mean before speaking to stocking the words you need within instant reach.
+          </p>
+        </div>
+
+        <div class="framework-list">
+          <!-- Framework 01: Minto Pyramid -->
+          <article class="framework-module reveal" id="fw-minto">
+            <div class="fw-body">
+              <div class="fw-num">01</div>
+              <h3>Lead With Your Point</h3>
+              <p>
+                Borrowing from <strong>Barbara Minto&rsquo;s Pyramid Principle</strong>, place the governing conclusion at the top—before the background, data, or chronology. You already did the thinking; deliver the answer first, then let listeners descend only as deep as they need.
+              </p>
+              <span class="fw-cite">Barbara Minto · The Minto Pyramid Principle</span>
+            </div>
+            <div class="fw-lab">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+                <div class="scenario-pills" role="group" aria-label="Choose scenario">
+                  <button class="scenario-btn active" data-minto-scen="update" id="minto-scen-update">Executive Update</button>
+                  <button class="scenario-btn" data-minto-scen="delay" id="minto-scen-delay">Project Delay</button>
+                  <button class="scenario-btn" data-minto-scen="pitch" id="minto-scen-pitch">Strategy Pitch</button>
+                </div>
+                <div class="segmented">
+                  <button class="seg-btn active" data-minto-order="top" id="minto-order-top">Top-Down</button>
+                  <button class="seg-btn" data-minto-order="bottom" id="minto-order-bottom">Bottom-Up</button>
+                </div>
+              </div>
+              <svg id="minto-svg" class="pyramid-svg" viewBox="0 0 540 205" role="img" aria-label="Minto Pyramid diagram switching between conclusion-first and suspense order">
+                <g id="minto-tier-a" class="pyramid-box" transform="translate(0,0)">
+                  <rect x="125" y="10" width="290" height="52" rx="4" fill="#1C3F35"></rect>
+                  <text id="minto-label-a" x="270" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2" fill="#D4A154">LEAD CLAIM (FIRST)</text>
+                  <text id="minto-text-a" x="270" y="49" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#F8F6F1">Approve the 2-week onboarding rewrite</text>
+                </g>
+                <g id="minto-tier-b" class="pyramid-box" transform="translate(0,0)">
+                  <rect x="68" y="76" width="404" height="52" rx="4" fill="#F1EDE4" stroke="rgba(22,22,20,0.16)"></rect>
+                  <text id="minto-label-b" x="270" y="97" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2" fill="#767165">KEY REASONS (SECOND)</text>
+                  <text id="minto-text-b" x="270" y="115" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#161614">Step 2 drop-off · Low engineering cost · +18% activation</text>
+                </g>
+                <g id="minto-tier-c" class="pyramid-box" transform="translate(0,0)">
+                  <rect x="18" y="142" width="504" height="52" rx="4" fill="#FFFFFF" stroke="rgba(22,22,20,0.14)"></rect>
+                  <text id="minto-label-c" x="270" y="163" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2" fill="#767165">RAW EVIDENCE (ON DEMAND)</text>
+                  <text id="minto-text-c" x="270" y="181" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#524E45">14,200 cohort sessions · 6 user interviews · Q2 benchmark</text>
+                </g>
+              </svg>
+              <p id="minto-caption" style="font-size:13px;color:var(--ink-secondary);">
+                <strong>Minto order:</strong> The audience grasps your recommendation in the first 3 seconds and evaluates every supporting fact through that lens.
+              </p>
+            </div>
+          </article>
+
+          <!-- Framework 02: Didion One Sentence -->
+          <article class="framework-module reveal" id="fw-didion">
+            <div class="fw-body">
+              <div class="fw-num">02</div>
+              <h3>Find Your One Sentence First</h3>
+              <p>
+                Joan Didion famously observed she wrote <em>&ldquo;entirely to find out what I&rsquo;m thinking.&rdquo;</em> Before stepping into a high-stakes conversation, compress your messy web into a single sentence of <strong>22 words or fewer</strong>. If you cannot state the core in one line, you are not ready to explain it in ten.
+              </p>
+              <span class="fw-cite">Joan Didion (1976) · &ldquo;Why I Write&rdquo;</span>
+            </div>
+            <div class="fw-lab">
+              <div class="scenario-pills" role="group" aria-label="Messy thought presets">
+                <button class="scenario-btn active" data-distill-preset="0" id="distill-preset-0">Movie Story</button>
+                <button class="scenario-btn" data-distill-preset="1" id="distill-preset-1">Leadership Pivot</button>
+                <button class="scenario-btn" data-distill-preset="2" id="distill-preset-2">Book Takeaway</button>
+              </div>
+              <div style="padding:12px 14px;background:var(--bg-inset);border-radius:4px;font-size:13px;color:var(--ink-secondary);line-height:1.5;">
+                <span class="mono-label" style="display:block;margin-bottom:3px;font-size:10px;">Unfiltered Brain-Dump</span>
+                <span id="distill-messy">I saw this film and there&rsquo;s a lot going on with the main character&rsquo;s dad and expectations and the ending made me emotional because of my own family stuff, honestly it&rsquo;s hard to explain.</span>
+              </div>
+              <label for="distiller-input" class="mono-label" style="display:block;margin-top:14px;">Your One-Sentence Core Claim</label>
+              <textarea id="distiller-input" class="distiller-textarea" placeholder="Distill the thought above into one clear, concrete sentence..."></textarea>
+              <div class="distiller-metrics">
+                <span class="mono-label tabular" id="distill-word-count">0 / 22 words ideal</span>
+                <span class="mono-label" id="distill-clarity-badge" style="color:var(--accent-forest);">Ready to test</span>
+              </div>
+              <div class="distiller-feedback" id="distill-feedback">
+                Try editing or typing your own line. This lab checks sentence length, weak hedges (<em>basically, sort of, kind of, really</em>), and concrete focus.
+              </div>
+            </div>
+          </article>
+
+          <!-- Framework 03: Give Your Listener a Map -->
+          <article class="framework-module reveal" id="fw-map">
+            <div class="fw-body">
+              <div class="fw-num">03</div>
+              <h3>Give Your Listener a Map</h3>
+              <p>
+                A listener cannot rewind your voice. Handing them the <em>shape</em> of what comes next—<em>&ldquo;Two moments got me. First&hellip; Second&hellip;&rdquo;</em>—creates mental shelves in working memory so information clicks into place instead of overflowing.
+              </p>
+              <span class="fw-cite">Structural Signposting · Cognitive Load Reduction</span>
+            </div>
+            <div class="fw-lab" id="map-comparator">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+                <div class="segmented">
+                  <button class="seg-btn active" data-map-mode="unmapped" id="map-btn-unmapped">Unmapped Speech</button>
+                  <button class="seg-btn" data-map-mode="mapped" id="map-btn-mapped">Mapped Speech</button>
+                </div>
+                <span class="mono-label tabular" id="map-load-readout" style="color:var(--accent-terracotta);">Listener Load: 88% (High)</span>
+              </div>
+              <svg viewBox="0 0 520 124" style="width:100%;height:auto;display:block;margin-bottom:14px;" role="img" aria-label="Comparison between tangled unmapped speech path and clean numbered waypoint map">
+                <path id="map-path-unmapped" d="M 16 62 C 95 10, 130 118, 200 50 C 260 -10, 290 122, 355 72 C 410 30, 445 105, 504 54" fill="none" stroke="#A94438" stroke-width="2.5" stroke-dasharray="6 5"></path>
+                <g id="map-path-mapped" style="opacity:0;transition:opacity 350ms ease;">
+                  <line x1="36" y1="62" x2="484" y2="62" stroke="#1C3F35" stroke-width="3"></line>
+                  <circle cx="44" cy="62" r="14" fill="#1C3F35"></circle>
+                  <text x="44" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFF">1</text>
+                  <text x="44" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#161614">Shape</text>
+
+                  <circle cx="192" cy="62" r="14" fill="#B57C2A"></circle>
+                  <text x="192" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFF">2</text>
+                  <text x="192" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#161614">Moment A</text>
+
+                  <circle cx="340" cy="62" r="14" fill="#B57C2A"></circle>
+                  <text x="340" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFF">3</text>
+                  <text x="340" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#161614">Moment B</text>
+
+                  <circle cx="476" cy="62" r="14" fill="#1C3F35"></circle>
+                  <text x="476" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFF">&#10003;</text>
+                  <text x="476" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#161614">Landing</text>
+                </g>
+              </svg>
+              <div style="padding:14px 16px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:4px;font-family:var(--font-serif);font-size:1.05rem;" id="map-script">
+                &ldquo;There&rsquo;s a scene in the middle, and also earlier when they argue, plus the music right at the end when he walks out—oh, I forgot the diner conversation too.&rdquo;
+              </div>
+            </div>
+          </article>
+
+          <!-- Framework 04: Rubber Duck Practice Studio -->
+          <article class="framework-module reveal" id="fw-duck">
+            <div class="fw-body">
+              <div class="fw-num">04</div>
+              <h3>Explain It to a Rubber Duck</h3>
+              <p>
+                Adapted from software engineering&rsquo;s <em>Pragmatic Programmer</em> (1999) and Michelene Chi&rsquo;s <strong>Self-Explanation Effect</strong> (1994), speaking an idea aloud to a silent listener immediately exposes hidden gaps. Every time you catch yourself saying <em>&ldquo;basically&rdquo;</em> or <em>&ldquo;you know what I mean,&rdquo;</em> you have found an unfinished bridge.
+              </p>
+              <span class="fw-cite">Hunt &amp; Thomas (1999) · Chi et al. (1994)</span>
+            </div>
+            <div class="fw-lab" id="duck-timer">
+              <div class="scenario-pills" role="group" aria-label="Practice prompt selector">
+                <button class="scenario-btn active" data-duck-prompt="0" id="duck-prompt-0">Project Risk</button>
+                <button class="scenario-btn" data-duck-prompt="1" id="duck-prompt-1">Book That Changed Me</button>
+                <button class="scenario-btn" data-duck-prompt="2" id="duck-prompt-2">To a 12-Year-Old</button>
+              </div>
+              <p id="duck-prompt-text" style="font-family:var(--font-serif);font-size:1.12rem;color:var(--ink-primary);margin-bottom:18px;">
+                &ldquo;Explain your current project&rsquo;s biggest risk in plain English—without using a single industry acronym.&rdquo;
+              </p>
+              <div class="duck-studio">
+                <div class="timer-ring-wrap">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(22,22,20,0.09)" stroke-width="6"></circle>
+                    <circle id="duck-ring-progress" cx="60" cy="60" r="52" fill="none" stroke="#1C3F35" stroke-width="6" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
+                  </svg>
+                  <div class="timer-readout">
+                    <span class="timer-sec" id="duck-sec">60</span>
+                    <span class="timer-sub">seconds</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                    <button class="btn btn-primary btn-sm" id="duck-start-btn">Start 60s Drill</button>
+                    <button class="btn btn-secondary btn-sm" id="duck-reset-btn">Reset</button>
+                    <button class="toggle-chip" id="duck-stumble-btn">Mark Stumble (<span id="duck-stumble-count">0</span>)</button>
+                  </div>
+                  <p style="font-size:13.5px;color:var(--ink-secondary);">
+                    Tap <strong>Mark Stumble</strong> each time you hedge, restart, or lose your thread. Your next rehearsal starts directly at that timestamp.
+                  </p>
+                  <div class="duck-log" id="duck-log" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Framework 05: Warehouse to Shelf -->
+          <article class="framework-module wide-visual reveal" id="fw-shelf">
+            <div>
+              <div class="fw-num">05</div>
+              <h3>Move Your Words From the Warehouse to the Shelf</h3>
+              <p style="color:var(--ink-secondary);max-width:740px;margin-top:10px;">
+                Knowing 42,000 words does not mean 42,000 words are ready at 2–3 words per second. Most live in a vast, dimly lit <strong>passive warehouse</strong> you recognize while reading. Articulation draws from a small <strong>active shelf</strong> within effortless reach. Promote precision words intentionally by using them aloud in low-stakes sentences.
+              </p>
+              <span class="fw-cite">Brysbaert et al. (2016) · Burke et al. (1991)</span>
+            </div>
+
+            <div class="shelf-split">
+              <div class="shelf-img-card">
+                <img src="assets/warehouse_to_shelf.jpg" alt="Editorial illustration contrasting a vast shadowed library archive with five gleaming golden vessels arranged on a sunlit foreground oak shelf" width="1024" height="768" />
+                <div class="figure-caption" style="padding:10px 14px;">
+                  <strong>Fig. 04 · Retrieval</strong>
+                  <span>Passive Warehouse vs. Active Shelf</span>
+                </div>
+              </div>
+
+              <div id="shelf-trainer">
+                <div class="vocab-proportion">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+                    <span class="mono-label" style="color:var(--ink-primary);">Active Shelf Readiness</span>
+                    <span class="mono-label tabular" id="shelf-progress-label" style="color:var(--accent-brass);">0 / 6 Promoted</span>
+                  </div>
+                  <div class="proportion-bar">
+                    <div class="prop-active" id="shelf-prop-active" style="width:18%;"></div>
+                    <div class="prop-passive"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-muted);margin-top:5px;">
+                    <span>Active Shelf (~8,000+ ready words)</span>
+                    <span>Passive Warehouse (~42,000 recognized)</span>
+                  </div>
+                </div>
+
+                <div class="word-grid" id="word-grid">
+                  <!-- Populated by JS -->
+                </div>
+
+                <div class="word-detail-box" id="word-detail-box">
+                  <span class="mono-label" style="color:var(--accent-brass);">Click any word above to move it onto your shelf</span>
+                  <h4 style="margin-top:6px;" id="wd-title">Precision replaces paragraphs</h4>
+                  <p style="font-size:14px;color:var(--ink-secondary);margin-top:4px;" id="wd-def">One exact noun or verb collapses a ten-word explanation into a single crisp image—without ever sounding pretentious.</p>
+                  <div class="pair" id="wd-pair" style="display:none;">
+                    <div>
+                      <span class="mono-label" style="color:var(--accent-terracotta);font-size:10px;">Vague Draft</span>
+                      <p id="wd-weak" style="margin-top:3px;color:var(--ink-secondary);"></p>
+                    </div>
+                    <div>
+                      <span class="mono-label" style="color:var(--accent-forest);font-size:10px;">Shelf-Ready Line</span>
+                      <p id="wd-strong" style="margin-top:3px;font-weight:500;color:var(--ink-primary);"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 05: DIAGNOSTIC ======================== -->
+    <section class="section section-tint" id="diagnostic">
+      <div class="container-narrow">
+        <div class="section-header reveal" style="margin-bottom:2.2rem;">
+          <div class="kicker">Chapter 05 · Self-Diagnostic</div>
+          <h2>Which trap do you fall into most?</h2>
+          <p class="lead">
+            Answer three quick scenarios to identify your primary articulation bottleneck and unlock a tailored 7-day route-building protocol.
+          </p>
+        </div>
+
+        <div class="diagnostic-card reveal" id="diagnostic-card">
+          <div class="diag-progress" aria-hidden="true">
+            <div class="diag-dot current" id="diag-dot-0"></div>
+            <div class="diag-dot" id="diag-dot-1"></div>
+            <div class="diag-dot" id="diag-dot-2"></div>
+          </div>
+
+          <div id="diag-stage">
+            <!-- Dynamically rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 06: RESEARCH ======================== -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="kicker">Chapter 06 · Evidence Index</div>
+          <h2>Primary studies &amp; referenced works</h2>
+          <p class="lead">
+            All thirteen cognitive psychology, linguistics, and rhetoric sources cited in the curriculum.
+          </p>
+        </div>
+
+        <div class="research-filters reveal" role="group" aria-label="Filter research citations">
+          <button class="scenario-btn active" data-res-filter="all" id="res-filter-all">All (13)</button>
+          <button class="scenario-btn" data-res-filter="mind" id="res-filter-mind">Speech &amp; Mind</button>
+          <button class="scenario-btn" data-res-filter="traps" id="res-filter-traps">Traps &amp; Biases</button>
+          <button class="scenario-btn" data-res-filter="craft" id="res-filter-craft">Clear Frameworks</button>
+        </div>
+
+        <div class="research-grid reveal" id="research-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== FINALE: WITTGENSTEIN ======================== -->
+    <section class="finale-band" id="finale">
+      <div class="container">
+        <div class="kicker kicker-light">Closing Axiom</div>
+        <blockquote class="finale-quote">
+          &ldquo;The limits of my language mean the limits of my world.&rdquo;
+        </blockquote>
+        <div class="finale-attr">Ludwig Wittgenstein · Tractatus Logico-Philosophicus (1921)</div>
+
+        <div class="finale-synthesis">
+          <h3>Your thoughts were never the problem.<br /><em class="accent-brass">The route out was—and routes can be built.</em></h3>
+          <div>
+            <p>
+              Every brilliant idea starts as a silent, tangled web. Pick one thing you have always struggled to explain, distill it into a single honest sentence, hand your listener a map, and trust simple words over impressive ones.
+            </p>
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="#frameworks" class="btn btn-brass">Revisit the 5 Frameworks</a>
+              <a href="#diagnostic" class="btn btn-secondary" style="color:var(--ink-on-dark);border-color:rgba(244,240,232,0.28);">Retake Diagnostic</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family:var(--font-serif);letter-spacing:0.12em;color:var(--ink-on-dark);">VERBA</strong>
+        <span style="margin-left:12px;">Educational curriculum inspired by </span>
+        <a href="https://youtu.be/fALWgsuAIf0" target="_blank" rel="noopener noreferrer">&ldquo;Psychology of Verbal Intelligence&rdquo; by Psych Doodle</a>.
+      </div>
+      <div class="mono-label" style="color:var(--ink-on-dark-muted);font-size:11px;">
+        For educational &amp; informational purposes only
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
