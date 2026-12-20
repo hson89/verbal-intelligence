@@ -34,13 +34,13 @@
           <li><a href="#curse">Curse of Knowledge</a></li>
           <li><a href="#traps">3 Traps</a></li>
           <li><a href="#frameworks">5 Frameworks</a></li>
-          <li><a href="#diagnostic">Diagnostic</a></li>
+          <li><a href="#diagnostic">Check Pattern</a></li>
           <li><a href="#research">Research</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="#diagnostic" class="btn btn-primary btn-sm nav-cta-desktop" id="nav-cta">Find Your Trap</a>
+        <a href="#hero-hook" class="btn btn-primary btn-sm nav-cta-desktop" id="nav-cta">My Path</a>
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="3" y1="7" x2="21" y2="7"></line>
@@ -59,10 +59,10 @@
       <li><a href="#curse">02 · Curse of Knowledge</a></li>
       <li><a href="#traps">03 · The Three Traps</a></li>
       <li><a href="#frameworks">04 · Five Frameworks</a></li>
-      <li><a href="#diagnostic">05 · Self-Diagnostic</a></li>
+      <li><a href="#diagnostic">05 · Deepen Your Diagnosis</a></li>
       <li><a href="#research">06 · Primary Research</a></li>
     </ul>
-    <a href="#diagnostic" class="btn btn-primary" style="width:100%;">Take the 3-Trap Diagnostic</a>
+    <a href="#hero-hook" class="btn btn-primary" style="width:100%;">Start With Your Struggles</a>
   </div>
 
   <main>
@@ -71,14 +71,14 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <div class="kicker">Cognitive Rhetoric · Executive Curriculum</div>
-            <h1>Your thoughts were never the problem. <em class="accent">The route out was.</em></h1>
+            <div class="kicker">Cognitive Rhetoric · Interactive Field Guide</div>
+            <h1>Why does it make total sense in your head—<em class="accent">until you say it aloud?</em></h1>
             <p class="lead">
-              Why do sharp, well-read thinkers still freeze mid-sentence—or end up saying <em>&ldquo;you kind of have to see it&rdquo;</em>? Verbal intelligence has surprisingly little to do with IQ or vocabulary size. It is the trainable craft of translating a multidimensional mind into a single line another person can follow.
+              Smart thinkers freeze, ramble, or settle for &ldquo;you had to be there&rdquo; for predictable cognitive reasons. Pick what trips you up most to unlock your personal diagnosis and lab path.
             </p>
             <div class="hero-ctas">
-              <a href="#science" class="btn btn-primary" id="hero-cta-primary">Explore the Architecture</a>
-              <a href="#diagnostic" class="btn btn-secondary" id="hero-cta-secondary">Take the 3-Trap Diagnostic</a>
+              <a href="#science" class="btn btn-secondary" id="hero-cta-primary">Skip to Full Curriculum</a>
+              <a href="#diagnostic" class="btn btn-secondary" id="hero-cta-secondary">Deepen Pattern Test</a>
             </div>
             <div class="hero-provenance">
               <span>Interactive edition adapted from</span>
@@ -86,15 +86,34 @@
             </div>
           </div>
 
-          <figure class="hero-figure reveal">
-            <div class="hero-figure-img">
-              <img src="assets/hero_web_to_string.jpg" alt="Editorial illustration of a multidimensional web of thought nodes passing through a geometric prism to become a single woven golden string" width="1024" height="768" />
+          <!-- Interactive Question Hook Card -->
+          <div class="hook-card" id="hero-hook">
+            <div class="hook-picker" id="hook-picker">
+              <div class="hook-head">
+                <div class="mono-label" style="color:var(--accent-brass);margin-bottom:6px;">Start Here · 15-Second Hook</div>
+                <h2>Which moments hit closest to home?</h2>
+                <p>Choose your setting, pick up to 3 struggles, and see what&rsquo;s actually happening in your brain.</p>
+              </div>
+
+              <div class="segmented hook-context-toggle" role="tablist" aria-label="Choose struggle context">
+                <button class="seg-btn active" role="tab" aria-selected="true" data-hook-context="work" id="hook-ctx-work">Work &amp; Meetings</button>
+                <button class="seg-btn" role="tab" aria-selected="false" data-hook-context="everyday" id="hook-ctx-everyday">Everyday Life</button>
+              </div>
+
+              <div class="hook-list" id="hook-list" role="group" aria-label="Common articulation struggles">
+                <!-- Populated by JS -->
+              </div>
+
+              <div class="hook-footer">
+                <span class="mono-label tabular" id="hook-count">0 / 3 selected</span>
+                <button class="btn btn-primary btn-sm" id="hook-reveal-btn" disabled>Show me why &rarr;</button>
+              </div>
             </div>
-            <figcaption class="figure-caption">
-              <strong>Fig. 01 · Translation</strong>
-              <span>From simultaneous thought-web to linear spoken string</span>
-            </figcaption>
-          </figure>
+
+            <div class="hook-result" id="hook-result" hidden aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </div>
         </div>
 
         <!-- Empirical Metrics Strip -->
@@ -127,12 +146,20 @@
     <section class="section section-tint" id="science">
       <div class="container">
         <div class="section-header reveal">
-          <div class="kicker">Chapter 01 · The Hidden Bottleneck</div>
-          <h2>Why a brilliant web breaks on a single wire</h2>
+          <div class="kicker">Chapter 01 · Why Your Brain Jams Mid-Sentence</div>
+          <h2>Ever feel a crystal-clear idea collapse the second you open your mouth?</h2>
           <p class="lead">
-            Inside your mind, ideas exist all at once—memories, feelings, analogies, and caveats linked in every direction. Yet speech is brutally sequential: only one word may exit your mouth at a time. That compression is where articulation fails.
+            It feels like a vocabulary problem—until you notice you already <em>know</em> the idea. Inside your mind, memories, feelings, and caveats fire all at once. Speech forces them down a single-file wire, one word at a time. That bottleneck is where clear thoughts jam.
           </p>
         </div>
+
+        <figure class="editorial-banner-figure reveal" style="margin-bottom:28px;">
+          <img src="assets/hero_web_to_string.jpg" alt="Editorial illustration of a multidimensional web of thought nodes passing through a geometric prism to become a single woven golden string" width="1024" height="768" />
+          <figcaption class="figure-caption">
+            <strong>Fig. 01 · Translation</strong>
+            <span>From simultaneous thought-web to linear spoken string</span>
+          </figcaption>
+        </figure>
 
         <!-- Interactive 1A: Pinker's Web -> Tree -> String -->
         <article class="studio-card reveal" id="pinker-visualizer">
@@ -244,10 +271,10 @@
     <section class="section" id="curse">
       <div class="container">
         <div class="section-header reveal">
-          <div class="kicker">Chapter 02 · The Illusion of Transparency</div>
-          <h2>The Curse of Knowledge: Why you hear music while they hear taps</h2>
+          <div class="kicker">Chapter 02 · Why &ldquo;Obvious&rdquo; Lands Flat</div>
+          <h2>Why do people look blank when you just explained something obvious?</h2>
           <p class="lead">
-            In 1990 at Stanford, Elizabeth Newton paired volunteers as <em>Tappers</em> and <em>Listeners</em>. Tappers knocked out famous songs on a table while imagining a full orchestra in their heads. They predicted listeners would guess half the songs correctly. Listeners guessed <strong>3 out of 120</strong>.
+            You replay the conversation afterward thinking, <em>&ldquo;How did they miss the point?&rdquo;</em> In 1990, Stanford&rsquo;s Elizabeth Newton proved why: volunteers tapped famous songs while imagining a full orchestra in their heads. They expected listeners to guess half. Listeners guessed <strong>3 out of 120</strong>.
           </p>
         </div>
 
@@ -329,10 +356,10 @@
     <section class="section section-tint" id="traps">
       <div class="container">
         <div class="section-header reveal">
-          <div class="kicker">Chapter 03 · Diagnosis Before Technique</div>
-          <h2>The three traps that make smart people sound confused</h2>
+          <div class="kicker">Chapter 03 · The 3 Reflexes Under Pressure</div>
+          <h2>Which habit makes you sound less clear than you actually are?</h2>
           <p class="lead">
-            Most articulation mistakes are not failures of intellect. They are predictable routing habits you trigger under social pressure. Inspect each trap below to see the exact mechanism—and how to reverse it.
+            Most articulation slip-ups aren&rsquo;t a lack of brains—they&rsquo;re reflexes you trigger when the room goes quiet and eyes turn to you. Click each trap below to catch the reflex in action and flip it.
           </p>
         </div>
 
@@ -360,24 +387,32 @@
           </button>
         </div>
 
-        <div class="studio-card reveal">
+        <div class="studio-card reveal" id="traps-studio">
           <!-- Trap 01 Panel -->
           <div class="trap-panel active" id="panel-trap1" role="tabpanel" aria-labelledby="tab-trap1">
-            <div class="mono-label" style="color:var(--accent-terracotta);margin-bottom:6px;">Thinking Out Loud in Public</div>
-            <h3>Discovery mode feels honest—but forces listeners to edit you live</h3>
-            <p style="color:var(--ink-secondary);margin-top:8px;max-width:680px;">
-              When you begin speaking before you have chosen your conclusion, you outsource your cognitive filtering to your audience. They must hold every tangent, false start, and qualifier in working memory while hoping a point arrives at the end.
-            </p>
+            <div class="trap-panel-head">
+              <div>
+                <div class="mono-label" style="color:var(--accent-terracotta);margin-bottom:6px;">Thinking Out Loud in Public</div>
+                <h3>Discovery mode feels honest—but forces listeners to edit you live</h3>
+                <p style="color:var(--ink-secondary);margin-top:8px;max-width:660px;">
+                  When you start speaking before you pick your conclusion, you outsource your filtering to the audience. They juggle every tangent and false start hoping a point eventually arrives.
+                </p>
+              </div>
+              <div class="segmented" role="tablist" aria-label="Trap 1 example setting">
+                <button class="seg-btn active" role="tab" aria-selected="true" data-trap1-ctx="work" id="trap1-ctx-work">Work Meeting</button>
+                <button class="seg-btn" role="tab" aria-selected="false" data-trap1-ctx="everyday" id="trap1-ctx-everyday">Everyday Life</button>
+              </div>
+            </div>
             <div class="compare-grid">
               <div class="compare-col bad">
-                <span class="mono-label">Discovery-Mode Ramble</span>
-                <p class="compare-quote">&ldquo;So I was looking at the Q3 numbers, and actually before that I talked to Maya about the onboarding flow—which reminds me, we changed the copy in June—anyway, retention dipped a bit, maybe because of seasonality or maybe step two, so I think we should&hellip; well, we might want to rethink that screen.&rdquo;</p>
-                <p class="compare-note"><strong>Listener cost:</strong> 5 open loops, buried conclusion, eroded executive presence.</p>
+                <span class="mono-label" id="trap1-bad-label">Discovery-Mode Ramble</span>
+                <p class="compare-quote" id="trap1-bad-quote">&ldquo;So I was looking at the Q3 numbers, and actually before that I talked to Maya about the onboarding flow—which reminds me, we changed the copy in June—anyway, retention dipped a bit, maybe because of seasonality or maybe step two, so I think we should&hellip; well, we might want to rethink that screen.&rdquo;</p>
+                <p class="compare-note" id="trap1-bad-note"><strong>Listener cost:</strong> 5 open loops, buried conclusion, eroded executive presence.</p>
               </div>
               <div class="compare-col good">
-                <span class="mono-label">Destination-First Route</span>
-                <p class="compare-quote">&ldquo;We should redesign onboarding step two this sprint. That single screen is driving half our Q3 drop-off—confirmed by Maya&rsquo;s cohort data, not seasonality. Let me walk through the two numbers that convinced me.&rdquo;</p>
-                <p class="compare-note"><strong>Listener win:</strong> Clear claim in 9 words. Every following sentence attaches cleanly to a hook.</p>
+                <span class="mono-label" id="trap1-good-label">Destination-First Route</span>
+                <p class="compare-quote" id="trap1-good-quote">&ldquo;We should redesign onboarding step two this sprint. That single screen is driving half our Q3 drop-off—confirmed by Maya&rsquo;s cohort data, not seasonality. Let me walk through the two numbers that convinced me.&rdquo;</p>
+                <p class="compare-note" id="trap1-good-note"><strong>Listener win:</strong> Clear claim in 9 words. Every following sentence attaches cleanly to a hook.</p>
               </div>
             </div>
           </div>
@@ -433,7 +468,13 @@
                   Because your internal web already links premise, memory, and emotion, you drop the connecting bridges aloud. When the listener looks blank, you surrender with <em>&ldquo;you kind of have to see it.&rdquo;</em>
                 </p>
               </div>
-              <button class="btn btn-primary btn-sm" id="toggle-context-btn">Reveal Context Bridges</button>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                <div class="segmented" role="tablist" aria-label="Trap 3 example setting">
+                  <button class="seg-btn active" role="tab" aria-selected="true" data-trap3-ctx="everyday" id="trap3-ctx-everyday">Everyday Story</button>
+                  <button class="seg-btn" role="tab" aria-selected="false" data-trap3-ctx="work" id="trap3-ctx-work">Product Handoff</button>
+                </div>
+                <button class="btn btn-primary btn-sm" id="toggle-context-btn">Reveal Context Bridges</button>
+              </div>
             </div>
 
             <div class="context-passage" id="context-passage">
@@ -452,10 +493,10 @@
     <section class="section" id="frameworks">
       <div class="container">
         <div class="section-header reveal">
-          <div class="kicker">Chapter 04 · The Route-Building Curriculum</div>
-          <h2>Five practical frameworks to speak with quiet authority</h2>
+          <div class="kicker">Chapter 04 · 5 Fast Fixes You Can Use Today</div>
+          <h2>What do you actually say in the next 10 seconds to sound sharp?</h2>
           <p class="lead">
-            Every framework below targets a specific stage of Pinker&rsquo;s translation pipeline—from discovering what you mean before speaking to stocking the words you need within instant reach.
+            Forget memorizing rhetoric textbooks. Each micro-lab below fixes one exact moment—from finding your opening line before a meeting to pulling the right word off your mental shelf mid-sentence.
           </p>
         </div>
 
@@ -476,6 +517,7 @@
                   <button class="scenario-btn active" data-minto-scen="update" id="minto-scen-update">Executive Update</button>
                   <button class="scenario-btn" data-minto-scen="delay" id="minto-scen-delay">Project Delay</button>
                   <button class="scenario-btn" data-minto-scen="pitch" id="minto-scen-pitch">Strategy Pitch</button>
+                  <button class="scenario-btn" data-minto-scen="everyday" id="minto-scen-everyday">Everyday Request</button>
                 </div>
                 <div class="segmented">
                   <button class="seg-btn active" data-minto-order="top" id="minto-order-top">Top-Down</button>
@@ -597,6 +639,7 @@
                 <button class="scenario-btn active" data-duck-prompt="0" id="duck-prompt-0">Project Risk</button>
                 <button class="scenario-btn" data-duck-prompt="1" id="duck-prompt-1">Book That Changed Me</button>
                 <button class="scenario-btn" data-duck-prompt="2" id="duck-prompt-2">To a 12-Year-Old</button>
+                <button class="scenario-btn" data-duck-prompt="3" id="duck-prompt-3">Tough Feeling</button>
               </div>
               <p id="duck-prompt-text" style="font-family:var(--font-serif);font-size:1.12rem;color:var(--ink-primary);margin-bottom:18px;">
                 &ldquo;Explain your current project&rsquo;s biggest risk in plain English—without using a single industry acronym.&rdquo;
@@ -693,14 +736,15 @@
     <section class="section section-tint" id="diagnostic">
       <div class="container-narrow">
         <div class="section-header reveal" style="margin-bottom:2.2rem;">
-          <div class="kicker">Chapter 05 · Self-Diagnostic</div>
-          <h2>Which trap do you fall into most?</h2>
+          <div class="kicker">Chapter 05 · Deepen Your Diagnosis</div>
+          <h2>Ready to pressure-test your pattern under real scenarios?</h2>
           <p class="lead">
-            Answer three quick scenarios to identify your primary articulation bottleneck and unlock a tailored 7-day route-building protocol.
+            Whether you picked your struggles at the top or scrolled straight here, run three quick high-pressure scenarios to confirm your dominant trap and unlock a tailored 7-day protocol.
           </p>
         </div>
 
         <div class="diagnostic-card reveal" id="diagnostic-card">
+          <div class="diag-hook-sync" id="diag-hook-sync" hidden></div>
           <div class="diag-progress" aria-hidden="true">
             <div class="diag-dot current" id="diag-dot-0"></div>
             <div class="diag-dot" id="diag-dot-1"></div>
@@ -761,6 +805,8 @@
         </div>
       </div>
     </section>
+    <!-- Sticky Personalized Path Progress Dock -->
+    <aside class="path-dock" id="path-dock" aria-label="Your personalized reading path" hidden></aside>
   </main>
 
   <footer class="site-footer">
